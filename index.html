@@ -1,0 +1,1935 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<title>Welding and painting cost calculators for job shops | JobShopPro</title>
+<meta name="description" content="Free shop calculators: what a weld or a paint job really costs you in wire, gas, tips, discs, paint and time, and what to charge. No login. Nothing you enter is saved.">
+<style>
+:root{color-scheme:dark;--bg:#0f1117;--card:#161922;--field:#0f1117;--line:#2a2d3a;--line2:#374151;--text:#e0e0e0;--strong:#f5f5f5;--muted:#9ca3af;
+--gold:#f0c000;--on-gold:#0f1117;--link:#f0c000;--warn-bg:#3b2e0a;--warn-line:#7c5e1d;--warn-text:#fde68a;--err-bg:#3b1414;--err-line:#7f1d1d;--err-text:#fecaca;
+--typ:#fde68a;--c1:#4c99f8;--c2:#00a888;--c3:#d28e05;--c4:#e24d8b;--lab:#7f36bc}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f3f4f6;--card:#ffffff;--field:#ffffff;--line:#d0d7df;--line2:#b6c0cb;--text:#25303b;--strong:#111827;--muted:#5f6b78;
+--gold:#f0c000;--on-gold:#1a1d24;--link:#7a5800;--warn-bg:#fff7da;--warn-line:#e2c66a;--warn-text:#5c4500;--err-bg:#fdecec;--err-line:#e5a3a3;--err-text:#8a1c1c;
+--typ:#7a5800;--c1:#1467c2;--c2:#00b894;--c3:#f2a600;--c4:#84345f;--lab:#bc97e8}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 56px}
+.top{display:flex;align-items:baseline;gap:10px;padding:16px 0 6px}
+.mark{font-weight:800;font-size:1.15rem;letter-spacing:.2px;color:var(--strong)}
+.mark b{color:var(--gold)}
+@media (prefers-color-scheme:light){.mark b{color:#9a7300}}
+.top span{color:var(--muted);font-size:.85rem}
+h1{font-size:1.6rem;line-height:1.2;margin:10px 0 6px;color:var(--strong)}
+.sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.intro{margin:0 0 8px}
+.eg{color:var(--muted);font-size:.92rem;margin:0 0 16px;padding-left:10px;border-left:3px solid var(--gold)}
+h2{font-size:.95rem;letter-spacing:.6px;text-transform:uppercase;margin:0 0 10px;color:var(--link)}
+h3{font-size:.95rem;margin:16px 0 6px;color:var(--strong)}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs button{flex:1 1 0;min-height:52px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.tabs button small{display:block;font-weight:400;font-size:.74rem;line-height:1.25;margin-top:2px}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+label{display:block;font-size:.82rem;color:var(--muted);margin:0 0 4px}
+input[type=text],select{width:100%;min-height:46px;padding:10px;font:inherit;border-radius:8px;border:1px solid var(--line2);background:var(--field);color:var(--text)}
+input:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.wide,.full{grid-column:1/-1}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.row{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-column:span 2}}
+.hint{color:var(--muted);font-size:.85rem;margin:4px 0 0}
+.typ{color:var(--typ);font-size:.78rem;margin:3px 0 0}
+.typ.own{color:var(--muted);font-weight:600}
+.rowerr{grid-column:1/-1;margin:0;padding:6px 10px;border-left:3px solid var(--err-line);background:var(--err-bg);color:var(--err-text);border-radius:0 6px 6px 0;font-size:.9rem}
+.row.bad input,.row.bad select{border-color:var(--err-line)}
+.unit{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.worked{grid-column:1/-1;margin:0;padding:6px 10px;border-left:3px solid var(--gold);background:var(--field);border-radius:0 6px 6px 0;font-size:.9rem}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.presets span{color:var(--muted);font-size:.85rem}
+.btn{min-height:44px;padding:9px 14px;border-radius:8px;border:1px solid var(--line2);background:var(--field);color:var(--text);font:inherit;font-size:.92rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.go{min-height:50px;padding:12px 26px;border:0;background:var(--gold);color:var(--on-gold);font-weight:800;font-size:1.05rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:0 0 12px}
+details summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--strong)}
+details .grid{margin-top:8px}
+.err{background:var(--err-bg);border:1px solid var(--err-line);color:var(--err-text);border-radius:8px;padding:10px 12px;margin:0 0 12px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-text);border-radius:8px;padding:9px 12px;margin:10px 0 0;font-size:.92rem}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:720px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.t5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tile{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.tile span,.tile small{display:block;color:var(--muted);font-size:.78rem}
+.tile b{display:block;font-size:1.4rem;font-weight:700;color:var(--strong);overflow-wrap:anywhere}
+.bar{display:flex;gap:2px;height:26px;width:100%}
+.seg{flex:1 1 0;min-width:4px;border-radius:4px}
+.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}.c4{background:var(--c4)}.lab{background:var(--lab)}
+.legend{list-style:none;margin:10px 0 0;padding:0}
+.legend li{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sw{flex:0 0 12px;width:12px;height:12px;border-radius:3px;align-self:center}
+.name{flex:1 1 auto;min-width:0}
+.name small{display:block;color:var(--muted);font-size:.8rem}
+.name small.typ{color:var(--typ)}
+.amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--strong)}
+.pct{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;min-width:3.4em;text-align:right;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:8px 0 0}
+td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+td small{display:block;color:var(--muted);font-size:.8rem}
+td.n{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;padding-left:10px;color:var(--strong)}
+tr.sum td{border-top:2px solid var(--line2);font-weight:800;color:var(--strong)}
+.scale th{font-size:.78rem;font-weight:600;color:var(--muted);text-align:right;padding:4px 0 6px 10px;border-bottom:1px solid var(--line2)}
+.scale th:first-child,.scale td:first-child{text-align:left;padding-left:0}
+.scale td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:10px}
+.scale td small{white-space:normal}
+.scale tr.yours td{font-weight:800;color:var(--strong)}
+.note{color:var(--muted);font-size:.88rem;margin:12px 0 0}
+.copied{color:var(--typ);font-size:.88rem;align-self:center}
+footer{margin-top:22px;padding-top:6px;border-top:1px solid var(--line)}
+footer p{margin:0 0 10px;font-size:.95rem}
+footer .fine{color:var(--muted);font-size:.8rem;margin-top:16px}
+a{color:var(--link)}
+@media (forced-colors:active){.seg,.sw{forced-color-adjust:none}}
+@media print{.tabs,.presets,.actions,.go{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="mark">JobShop<b>Pro</b></div><span>Shop calculators</span></header>
+  <main>
+    <h1>What does that weld or paint job really cost you?</h1>
+    <p class="sub">Shop calculators that come standard in JobShopPro. Free to try here: no login, and nothing you enter is saved.</p>
+    <p class="intro">Wire, gas, tips, grinding discs and paint usually get written off as "overhead," so they never get priced into the job. You pay for them either way. Put in your own prices below and see what a job really costs, including the time, and what to charge at your markup.</p>
+    <p class="eg">A "little weld" of 4 pieces at 12 inches each can cost a shop about $30 to do, once the set-up is counted. Most of that is the welder's time.</p>
+
+    <div class="tabs" role="tablist" aria-label="Calculators">
+      <button type="button" role="tab" id="tabbtn-welding" aria-controls="tab-welding" aria-selected="true">Welding<small>wire, gas, power, tips, discs and time</small></button>
+      <button type="button" role="tab" id="tabbtn-painting" aria-controls="tab-painting" aria-selected="false">Painting beams and columns<small>square feet, gallons, supplies and time</small></button>
+    </div>
+
+    <form id="calc" novalidate autocomplete="off">
+      <section id="tab-welding" role="tabpanel" aria-labelledby="tabbtn-welding">
+        <div class="card">
+          <h2>The welding</h2>
+          <div class="presets"><span>Try one:</span>
+            <button type="button" class="btn" data-preset="w-column">Basement column, 3" sch 40, base + cap plate</button>
+            <button type="button" class="btn" data-preset="w-bracket">Knee wall bracket with two corner braces</button>
+            <button type="button" class="btn" data-preset="w-clear">Clear</button>
+          </div>
+          <div class="grid">
+            <div><label for="w_material">Material</label><select id="w_material"></select></div>
+            <div><label for="w_wire">Wire</label><select id="w_wire"></select></div>
+            <div><label for="w_gas">Shielding gas</label><select id="w_gas"></select></div>
+            <div><label for="w_pieces">Pieces</label><input type="text" inputmode="numeric" id="w_pieces" placeholder="1"></div>
+          </div>
+          <p class="hint">The welds on ONE piece. Type the inches, or pick the shape and the page works them out.</p>
+          <div id="w_rows"></div>
+          <div class="actions"><button type="button" class="btn" id="w_add">Add another weld</button></div>
+          <p class="hint">Weld size is the fillet leg. For a butt joint it is the plate thickness (square butt: a gap of half the thickness, up to 1/8"; V-groove: 60° with a 1/8" root opening). A gusset is a triangular corner brace welded along both of its legs.</p>
+          <p class="hint">Thickness is the THINNER of the two parts joined: the gusset, the pipe wall, the bar. It sets the suggested fillet (the leg matches the thinner part, which meets the AWS D1.1 minimum fillet size) and the machine settings: volts, wire speed and amps from a published settings chart. A pipe uses its wall and a flat bar its thickness unless you pick another.</p>
+          <div class="grid">
+            <div><label for="w_fit_min">Fit-up and clean-up, minutes a piece</label><input type="text" inputmode="decimal" id="w_fit_min" placeholder="0"></div>
+            <div><label for="w_setup_min">Set-up, minutes for the whole job</label><input type="text" inputmode="decimal" id="w_setup_min" data-typ="w_setup"></div>
+            <div class="wide"><label for="w_extra_lb">Extra weld metal, lb a piece</label><input type="text" inputmode="decimal" id="w_extra_lb" placeholder="0"></div>
+          </div>
+          <p class="hint">Set-up is the machine settings and fixtures. You do it once a job, whether the job is one piece or fifty. Fit-up and clean-up happen on every piece.</p>
+        </div>
+        <div class="card">
+          <h2>Your prices</h2>
+          <div class="grid">
+            <div><label for="w_wire_price">Wire, $ per lb</label><input type="text" inputmode="decimal" id="w_wire_price" data-typ="wire"></div>
+            <div><label for="w_kwh">Electricity, $ per kWh</label><input type="text" inputmode="decimal" id="w_kwh" data-typ="kwh"></div>
+            <div><label for="w_cyl">Gas cylinder fill, $</label><input type="text" inputmode="decimal" id="w_cyl" data-typ="cyl"></div>
+            <div><label for="w_cuft">Cubic feet in that cylinder</label><input type="text" inputmode="decimal" id="w_cuft" data-typ="cuft"></div>
+            <div class="wide"><label for="w_other">Tips, nozzles, discs, $ per arc hour</label><input type="text" inputmode="decimal" id="w_other" data-typ="other"></div>
+          </div>
+          <details>
+            <summary>Advanced: set the wire speed, volts and amps yourself</summary>
+            <p class="hint">Blank = from the settings chart for each weld's thickness, wire and material. Type one and every weld in this estimate runs at it.</p>
+            <div class="grid">
+              <div><label for="w_wfs">Wire speed, in/min</label><input type="text" inputmode="decimal" id="w_wfs" placeholder="from the chart"></div>
+              <div><label for="w_arc_volts">Arc volts</label><input type="text" inputmode="decimal" id="w_arc_volts" placeholder="from the chart"></div>
+              <div><label for="w_arc_amps">Welding amps</label><input type="text" inputmode="decimal" id="w_arc_amps" placeholder="from the chart"></div>
+            </div>
+            <p class="hint" id="w_chart_source"></p>
+          </details>
+          <details>
+            <summary>Your machine and allowances</summary>
+            <div class="grid">
+              <div><label for="w_flow">Gas flow, CFH</label><input type="text" inputmode="decimal" id="w_flow" data-typ="flow"></div>
+              <div><label for="w_meff">Welder efficiency, %</label><input type="text" inputmode="decimal" id="w_meff" data-typ="meff"></div>
+              <div><label for="w_pass_min">Clean-up between passes, min</label><input type="text" inputmode="decimal" id="w_pass_min" data-typ="pass_min"></div>
+              <div><label for="w_volts">Supply voltage</label><input type="text" inputmode="decimal" id="w_volts" data-typ="volts"></div>
+              <div><label for="w_operator">Arc-on share of the time, %</label><input type="text" inputmode="decimal" id="w_operator" data-typ="operator"></div>
+              <div><label for="w_eff">Wire that becomes weld, %</label><input type="text" inputmode="decimal" id="w_eff" data-typ="eff"></div>
+              <div><label for="w_reinf">Weld reinforcement, %</label><input type="text" inputmode="decimal" id="w_reinf" data-typ="reinf"></div>
+              <div><label for="w_wire_waste">Wire waste, %</label><input type="text" inputmode="decimal" id="w_wire_waste" data-typ="wire_waste"></div>
+              <div><label for="w_gas_waste">Gas waste, %</label><input type="text" inputmode="decimal" id="w_gas_waste" data-typ="gas_waste"></div>
+            </div>
+            <p class="hint">Power is arc volts × welding amps ÷ the welder's efficiency (an inverter is about 80 to 88%, an older transformer machine 60 to 75%), shown as amps drawn at your supply voltage. Arc-on share: hand MIG is usually 20 to 40%. Gas waste covers pre-flow, post-flow and the puff at each trigger pull.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="tab-painting" role="tabpanel" aria-labelledby="tabbtn-painting" hidden>
+        <div class="card">
+          <h2>What is being painted</h2>
+          <div class="presets"><span>Try one:</span>
+            <button type="button" class="btn" data-preset="p-columns">Four basement columns, 3" sch 40</button>
+            <button type="button" class="btn" data-preset="p-beams">Two W8x18 beams, 20 ft</button>
+            <button type="button" class="btn" data-preset="p-clear">Clear</button>
+          </div>
+          <div id="p_rows"></div>
+          <div class="actions"><button type="button" class="btn" id="p_add">Add another piece</button></div>
+          <p class="hint">A pipe is picked by its NOMINAL size and schedule, the way it is ordered: a 3" sch 40 pipe is 3.500" outside. Only "Round, by OUTSIDE diameter" takes a typed diameter. Ends and cap plates are not counted.</p>
+          <div class="grid">
+            <div><label for="p_method">How it goes on</label><select id="p_method"></select></div>
+            <div><label for="p_paint">Which paint</label><select id="p_paint"></select></div>
+            <div><label for="p_coats">Coats</label><input type="text" inputmode="numeric" id="p_coats" placeholder="1"></div>
+          </div>
+          <div class="grid">
+            <div><label for="p_setup_min">Set-up, minutes for the whole job</label><input type="text" inputmode="decimal" id="p_setup_min" data-typ="setup"></div>
+            <div><label for="p_cleanup_min">Clean-up, minutes for the whole job</label><input type="text" inputmode="decimal" id="p_cleanup_min" data-typ="cleanup"></div>
+          </div>
+          <p class="hint">Set-up is mixing, masking and hanging. Clean-up is cleaning the gun, cup and lines, or the roller and brushes. You do both once a job, whether the job is one piece or fifty.</p>
+        </div>
+        <div class="card">
+          <h2>Your prices</h2>
+          <div class="grid">
+            <div><label for="p_gal" id="p_gal_label">Paint, $ per gallon</label><input type="text" inputmode="decimal" id="p_gal" data-typ="gal"></div>
+            <div><label for="p_coverage">Coverage on the can, sq ft per gallon</label><input type="text" inputmode="decimal" id="p_coverage" data-typ="coverage"></div>
+            <div><label for="p_supplies_pct" id="p_supplies_label">Thinner and supplies, % of the paint</label><input type="text" inputmode="decimal" id="p_supplies_pct" data-typ="supplies_pct"></div>
+            <div><label for="p_per100">Minutes to paint 100 sq ft</label><input type="text" inputmode="decimal" id="p_per100" data-typ="per100"></div>
+          </div>
+          <details>
+            <summary>Coverage and time, in more detail</summary>
+            <div class="grid">
+              <div><label for="p_transfer">Paint that lands on the steel, %</label><input type="text" inputmode="decimal" id="p_transfer" data-typ="transfer"></div>
+              <div><label for="p_solvent">Gun-cleaning solvent, $ a job (spray guns)</label><input type="text" inputmode="decimal" id="p_solvent" data-typ="solvent"></div>
+              <div><label for="p_supplies_job">Supplies, $ added to every job</label><input type="text" inputmode="decimal" id="p_supplies_job" placeholder="0"></div>
+              <div><label for="p_min_piece">Or labor minutes a piece, a coat</label><input type="text" inputmode="decimal" id="p_min_piece" placeholder="by sq ft"></div>
+              <div><label for="p_solids">Or volume solids, % (data sheet)</label><input type="text" inputmode="decimal" id="p_solids"></div>
+              <div><label for="p_mils">and dry film, mils</label><input type="text" inputmode="decimal" id="p_mils"></div>
+            </div>
+            <p class="hint">Coverage can come from the can, or from the data sheet: 1604 × volume solids ÷ dry film mils. Spraying loses paint to overspray, so less of each gallon lands on the steel: a U.S. EPA study measured about 40% for a conventional air spray gun and about 60% for an HVLP gun in trained hands. Those were flat panels; open shapes like beams and pipe lose more. The shop primer is a one-coat oil-based metal primer figured from a typical data sheet: 60% solids at 2 mils dry, which is 481 sq ft a gallon before overspray, with no thinner added.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="card">
+        <h2>Your labor and markup</h2>
+        <div class="grid">
+          <div><label for="r_cost">Labor cost, $ per hour</label><input type="text" inputmode="decimal" id="r_cost" data-typ="r_cost"></div>
+          <div><label for="r_sell">Shop rate you charge, $ per hour</label><input type="text" inputmode="decimal" id="r_sell" data-typ="r_sell"></div>
+          <div><label for="r_markup">Markup on supplies, ×</label><input type="text" inputmode="decimal" id="r_markup" data-typ="r_markup"></div>
+          <div><label for="r_min">Minimum charge, $ a job</label><input type="text" inputmode="decimal" id="r_min" placeholder="none"></div>
+        </div>
+        <p class="hint">Labor cost is what an hour of that person costs you: wage plus taxes and benefits. Suggested price = supplies × markup + hours × your shop rate, and never less than your minimum charge if you set one. A minimum covers the set-up and clean-up on one-piece work.</p>
+        <button type="submit" class="btn go" id="go">Calculate</button>
+      </div>
+    </form>
+
+    <div id="error" class="err" role="alert" hidden></div>
+    <div id="result" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <h3>A standard feature of JobShopPro.</h3>
+    <p>JobShopPro is business software for metal service centers, fab shops and other job shops, built on 30+ years of running a steel service center and fab shop. These calculators come standard in JobShopPro, and they are going onto each line of a quote or order, where the estimate is saved with the part you build, so the cost lands on the job and the shop supplies show up as their own slice of the profit picture.</p>
+    <h3>What's next.</h3>
+    <p>We're adding one practical calculator at a time, each built from real shop work. Next on our list: torch and plasma cutting, sawing and drilling, outside processing like galvanizing and powder coat, a "what's my real overhead %?" worksheet, "what does an hour of shop time really cost?", and markup vs. margin, steel weight and cut calculators.</p>
+    <h3>Tell us what you think.</h3>
+    <p>What looks wrong? What's missing? Which tool should we build next?</p>
+    <p><a class="btn go" id="feedback" href="mailto:support@jobshoppro.com?subject=Calculator%20feedback">Tell us what you think</a></p>
+    <p class="fine">Estimates only. Everything is worked out in your browser: nothing you type is sent anywhere or saved. The button above opens your own email program.</p>
+  </footer>
+</div>
+<script>
+/* JSP-CALC-MATH-BEGIN
+   The calculator math. This block is a line-for-line copy of JobShopPro's server code (process_calc.py,
+   calc_welding.py, calc_painting.py): same steps in the same order, so both give the same answer to the cent.
+   It is tested against tests/fixtures/process_calc_vectors.json by tests/process_calc_vectors.test.js.
+   Nothing in here touches the page, the network or storage. */
+var JSPCalc = (function () {
+  'use strict';
+  var BIG = 1e9, MAX_ROWS = 8, DEFAULT_MARKUP = 1.6, MARKUP_KEY = 'calc_markup', PI = Math.PI;
+  var MIN_CHARGE_KEY = 'calc_min_charge', SCALE_QUANTITIES = [1, 5, 10, 25, 50];   // the same work at these piece counts
+
+  function Bad(message) { this.message = message; this.bad = true; }
+  // A row that has something in it is not finished: rows = {row number: what is wrong}. No total while any row is in here.
+  var INCOMPLETE_TEXT = 'Fix the rows marked below first. Nothing is totalled until every row that has something in it is ' +
+    'complete, so a missed length cannot make the estimate look smaller. Finish the row, or clear it.';
+  function Incomplete(rows) { this.message = INCOMPLETE_TEXT; this.bad = true; this.rows = rows; }
+  // where a price came from: typed for this run > the shop's own saved setting > the built-in typical value
+  var TYPICAL = 'typical', SETTING = 'setting', TYPED = 'typed', MIXED = 'mixed';   // mixed: one figure the shop's own, one typical
+  var SOURCE_TEXT = { typical: 'typical', setting: 'your shop setting', typed: 'typed for this run' };
+  function sourceEntry(typed, own, typicalName) {
+    var kind = typed ? TYPED : (own ? SETTING : TYPICAL);
+    return { kind: kind, text: kind === TYPICAL ? 'typical ' + typicalName : SOURCE_TEXT[kind] };
+  }
+  function typicalNote(sources) {
+    var out = [], k;
+    for (k in sources) if (has(sources, k) && (sources[k].kind === TYPICAL || sources[k].kind === MIXED)) out.push(sources[k].note || sources[k].text);
+    return out;
+  }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function rep(ch, n) { var s = ''; while (n-- > 0) s += ch; return s; }
+
+  // ---------------------------------------------------------------- numbers, the way Python prints and rounds them
+  // The shortest decimal text that reads back as the same number (Python repr), never in exponent form.
+  function plain(x) {
+    var s = String(x), m = /^(-?)(\d+)(?:\.(\d+))?e([+-]\d+)$/.exec(s);
+    if (!m) return s;
+    var digits = m[2] + (m[3] || ''), point = m[2].length + parseInt(m[4], 10);
+    if (point <= 0) return m[1] + '0.' + rep('0', -point) + digits;
+    if (point >= digits.length) return m[1] + digits + rep('0', point - digits.length);
+    return m[1] + digits.slice(0, point) + '.' + digits.slice(point);
+  }
+  // x rounded half up at ``places`` decimals, as a whole number of the last place (cents for places = 2).
+  // Rounds the PRINTED number, like Decimal(repr(x)).quantize(..., ROUND_HALF_UP): 2.675 -> 268, not 267.
+  function halfUpUnits(x, places) {
+    var neg = x < 0, s = plain(Math.abs(x)), dot = s.indexOf('.');
+    var whole = dot < 0 ? s : s.slice(0, dot), frac = dot < 0 ? '' : s.slice(dot + 1);
+    var n = Number(whole + (frac + rep('0', places)).slice(0, places));
+    if (frac.length > places && frac.charCodeAt(places) >= 53) n += 1;
+    return neg ? -n : n;
+  }
+  // money: whole cents, half up (process_calc.money). Money is carried as cents everywhere in this block.
+  function money(value) {
+    var x = Number(value);
+    if (!isFinite(x)) return 0;
+    return halfUpUnits(x, 2);
+  }
+  function roundHours(hours) {
+    var x = Number(hours || 0);
+    if (!(x > 0) || !isFinite(x)) return 0;
+    return halfUpUnits(x, 2) / 100;
+  }
+  function centsText(c) { var a = Math.abs(c), r = a % 100; return (c < 0 ? '-' : '') + Math.floor(a / 100) + '.' + (r < 10 ? '0' : '') + r; }
+  function commas(s) {
+    var neg = s.charAt(0) === '-', body = neg ? s.slice(1) : s, dot = body.indexOf('.');
+    var whole = dot < 0 ? body : body.slice(0, dot), rest = dot < 0 ? '' : body.slice(dot);
+    return (neg ? '-' : '') + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + rest;
+  }
+  function usd(c) { return (c < 0 ? '-$' : '$') + commas(centsText(Math.abs(c))); }
+  function bump(s) {              // add one unit in the last place of a plain decimal text
+    var a = s.split(''), i = a.length - 1;
+    for (; i >= 0; i--) {
+      if (a[i] === '.') continue;
+      if (a[i] === '9') { a[i] = '0'; continue; }
+      a[i] = String.fromCharCode(a[i].charCodeAt(0) + 1); return a.join('');
+    }
+    return '1' + a.join('');
+  }
+  // '%.{p}f' as Python does it: correctly rounded, exact halves to the even digit (toFixed sends those up).
+  function fixed(x, p) {
+    var s = x.toFixed(p), a = Math.abs(x);
+    if (a < 1e21) {
+      var t = a.toFixed(Math.min(100, p + 40)), cut = t.indexOf('.') + 1 + p, tail = t.slice(cut);
+      if (/^50*$/.test(tail)) {
+        var base = t.slice(0, cut);
+        if (p === 0) base = base.slice(0, -1);
+        if ((base.charCodeAt(base.length - 1) - 48) % 2 === 1) base = bump(base);
+        s = (x < 0 ? '-' : '') + base;
+      }
+    }
+    return s;
+  }
+  // A number for people: thousands separators, no trailing zeros (process_calc.fmt).
+  function fmt(value, places) {
+    if (value === null || value === undefined) return '';
+    if (places === undefined) places = 2;
+    var text = commas(fixed(Number(value), places));
+    return text.indexOf('.') >= 0 ? text.replace(/0+$/, '').replace(/\.$/, '') : text;
+  }
+  var EIGHTHS = { '0.0625': '1/16', '0.125': '1/8', '0.1875': '3/16', '0.25': '1/4', '0.3125': '5/16', '0.375': '3/8',
+    '0.4375': '7/16', '0.5': '1/2', '0.5625': '9/16', '0.625': '5/8', '0.6875': '11/16', '0.75': '3/4', '0.8125': '13/16',
+    '0.875': '7/8', '0.9375': '15/16' };
+  // 0.25 -> 1/4, 3.5 -> 3-1/2, 12 -> 12, 3.3 -> 3.3
+  function inches(value) {
+    var v = Number(value), whole = Math.floor(v + 1e-9), frac = Number(fixed(v - whole, 4));
+    if (frac === 0) return String(whole);
+    if (has(EIGHTHS, String(frac))) return (whole ? whole + '-' : '') + EIGHTHS[String(frac)];
+    return fmt(v, 3);
+  }
+
+  // A typed number: 12, 12.5, 1/4, 3-1/2, 3 1/2 and 1,250 (a comma only as proper thousands grouping: 4,5 is refused,
+  // not read as 45). ``unit`` is what the box holds ('in', 'ft', '$', '%', 'x', 'min', 'lb' or null for a bare number)
+  // and is the ONLY unit mark it takes; a $ only in a '$' box. Feet typed in an inches box (and inches in a feet box)
+  // are converted and a line saying so is pushed onto ``notes``; any other unit is refused.
+  // Blank -> ``blank`` (null unless given). Throws Bad with a plain message on anything else.
+  var FRAC = /^\s*(?:(\d+(?:\.\d+)?)\s*(?:-|\s)\s*)?(\d+)\s*\/\s*(\d+)\s*$/;
+  var PLAIN_NUMBER = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
+  var GROUPED = /^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d*)?$/;                  // 1,250 and 12,345.5; never 4,5 or 1,25
+  var MARK = /^([\s\S]*?)\s*("|''|'|%|#|×|[A-Za-z]+\.?)?$/;
+  var INCH_MARKS = ['"', "''", 'in', 'inch', 'inches'], FOOT_MARKS = ["'", 'ft', 'foot', 'feet'];
+  var UNIT_MARKS = { 'in': INCH_MARKS, 'ft': FOOT_MARKS, '%': ['%', 'pct', 'percent'], 'x': ['x', '×'],
+    'min': ['min', 'mins', 'minute', 'minutes'], 'lb': ['lb', 'lbs', '#'], '$': [] };
+  var UNIT_WANT = { 'in': 'inches (like 12 or 12 in; feet are converted, like 12 ft)',
+    'ft': 'feet (like 8 or 8 ft; inches are converted, like 96 in)', '%': 'a percent (like 30 or 30%)',
+    'x': 'a multiplier (like 1.6 or 1.6x)', 'min': 'minutes (like 10 or 10 min)', 'lb': 'pounds (like 0.5 or 0.5 lb)',
+    '$': 'dollars (like 45 or $45.00)' };
+  // ---- exact fractions (process_calc: Fraction). {n, d} BigInts, d > 0. Never rounded, never a binary fraction.
+  var B0 = BigInt(0), B1 = BigInt(1), B2 = BigInt(2), B10 = BigInt(10), EXPONENT_LIMIT = 400;
+  // the most characters one typed number may have (process_calc.NUMBER_TEXT_MAX), checked before any pattern is tried
+  // or any BigInt is built. Counted the way the Python counts: by character, not by UTF-16 unit.
+  var NUMBER_TEXT_MAX = 60;
+  function tooLong(raw) {
+    if (raw.length <= NUMBER_TEXT_MAX) return false;
+    return raw.length > 2 * NUMBER_TEXT_MAX || Array.from(raw).length > NUMBER_TEXT_MAX;
+  }
+  function Q(n, d) { return d < B0 ? { n: -n, d: -d, q: true } : { n: n, d: d, q: true }; }
+  function isQ(x) { return x !== null && typeof x === 'object' && x.q === true; }
+  function qInt(i) { return Q(BigInt(i), B1); }
+  function qAdd(a, b) { return Q(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function qMul(a, b) { return Q(a.n * b.n, a.d * b.d); }
+  function qDiv(a, b) { return Q(a.n * b.d, a.d * b.n); }
+  function pow10(k) { var r = B1; while (k-- > 0) r *= B10; return r; }
+  // 'n/d' in lowest terms, the way the Python prints Fraction.numerator / Fraction.denominator
+  function qText(q) {
+    var a = q.n < B0 ? -q.n : q.n, b = q.d, t;
+    while (b !== B0) { t = a % b; a = b; b = t; }
+    if (a === B0) a = B1;
+    return String(q.n / a) + '/' + String(q.d / a);
+  }
+  // '12', '12.5', '.5', '5.', '+5', '1e3' -> the exact fraction, digit for digit (process_calc._decimal_fraction).
+  // null when the exponent is past EXPONENT_LIMIT: the number is then 0 or refused as too large.
+  function decimalQ(body) {
+    var parts = body.toLowerCase().split('e'), exp = parts.length > 1 ? parseInt(parts[1], 10) : 0;
+    if (Math.abs(exp) > EXPONENT_LIMIT) return null;
+    var mant = parts[0], neg = mant.charAt(0) === '-';
+    mant = mant.replace(/^[+-]/, '');
+    var dot = mant.indexOf('.'), whole = dot < 0 ? mant : mant.slice(0, dot), frac = dot < 0 ? '' : mant.slice(dot + 1);
+    var n = BigInt((whole + frac) || '0'), d = pow10(frac.length);
+    if (exp >= 0) n *= pow10(exp); else d *= pow10(-exp);
+    return Q(neg ? -n : n, d);
+  }
+  // any number as an exact fraction (process_calc.rational). A fraction is already exact; a Number stands for the
+  // shortest decimal that prints as it: 74.7 is 747/10 and 1.18 is 118/100. Not a number, NaN or infinite -> 0.
+  function rational(value) {
+    if (isQ(value)) return value;
+    if (value === null || value === undefined) return Q(B0, B1);
+    var x = Number(value);
+    if (!isFinite(x)) return Q(B0, B1);
+    return decimalQ(plain(x)) || Q(B0, B1);
+  }
+  // minutes added up without losing what was typed (process_calc.exact_sum): fractions add exactly; the Numbers (times
+  // figured from geometry and physics) add to each other as Numbers, in order, and join as the decimal they print as
+  function exactSum(terms) {
+    var q = Q(B0, B1), f = 0;
+    terms.forEach(function (t) { if (isQ(t)) q = qAdd(q, t); else f += Number(t); });
+    return qAdd(q, rational(f));
+  }
+  // what a box holds, read once: null for blank, else {v: Number, q: exact fraction, factor: unit conversion or null},
+  // both BEFORE the conversion (process_calc._typed). The fraction is the number as typed: 1/3 is one third.
+  function typedRead(text, what, unit) {
+    // ``shown`` is the first 30 characters the way the Python counts them (raw[:30]), not 30 UTF-16 units
+    var raw = (text === null || text === undefined) ? '' : String(text).trim();
+    if (!raw) return null;
+    var shown = Array.from(raw.slice(0, 60)).slice(0, 30).join(''), notNumber = what + ': "' + shown + '" is not a number.', s = raw;
+    if (tooLong(raw)) throw new Bad(what + ': "' + shown + '…" is too long to be a number (the most is ' + NUMBER_TEXT_MAX + ' characters). Type a shorter number.');
+    if (s.charAt(0) === '$') {
+      if (unit !== '$') throw new Bad(what + ': "' + shown + '" is a dollar amount, and this box is not money. Type just the number.');
+      s = s.slice(1).trim();
+    }
+    var m = MARK.exec(s), body = m[1].trim(), mark = (m[2] || '').toLowerCase().replace(/\.+$/, ''), factor = null;
+    if (!body) throw new Bad(notNumber);
+    if (mark) {
+      if (unit !== null && has(UNIT_MARKS, unit) && UNIT_MARKS[unit].indexOf(mark) >= 0) factor = null;
+      else if (unit === 'in' && FOOT_MARKS.indexOf(mark) >= 0) factor = 'ft-to-in';
+      else if (unit === 'ft' && INCH_MARKS.indexOf(mark) >= 0) factor = 'in-to-ft';
+      else if (unit !== null && has(UNIT_WANT, unit)) throw new Bad(what + ': "' + shown + '" is not in this box\'s unit. Type ' + UNIT_WANT[unit] + '.');
+      else throw new Bad(what + ': "' + shown + '" has a unit, and this box takes just the number.');
+    }
+    if (body.indexOf(',') >= 0) {
+      if (!GROUPED.test(body)) throw new Bad(what + ': "' + shown + '" is not a number. Use a point for decimals (4.5); a comma only groups thousands (1,250).');
+      body = body.replace(/,/g, '');
+    }
+    var f = FRAC.exec(body), v, q = null;
+    if (f) {
+      var den = Number(f[3]);
+      if (den === 0) throw new Bad(notNumber);
+      v = Number(f[1] || 0) + Number(f[2]) / den;
+      q = qAdd(decimalQ(f[1] || '0'), Q(BigInt(f[2]), BigInt(f[3])));
+    } else {
+      if (!PLAIN_NUMBER.test(body)) throw new Bad(notNumber);
+      v = Number(body);
+      if (isFinite(v)) q = decimalQ(body);
+    }
+    if (!isFinite(v)) throw new Bad(notNumber);
+    return { v: v, q: q || rational(v), factor: factor };
+  }
+  function num(text, what, minimum, maximum, blank, unit, notes) {
+    if (what === undefined) what = 'value';
+    if (maximum === undefined) maximum = BIG;
+    if (unit === undefined) unit = null;
+    var read = typedRead(text, what, unit);
+    if (read === null) return blank === undefined ? null : blank;
+    var v = read.v, factor = read.factor;
+    if (factor) {
+      var was = v;
+      v = factor === 'ft-to-in' ? v * 12 : v / 12;
+      if (notes) notes.push(factor === 'ft-to-in' ? what + ': ' + fmt(was, 4) + ' ft taken as ' + fmt(v, 4) + ' in.' : what + ': ' + fmt(was, 4) + ' in taken as ' + fmt(v, 4) + ' ft.');
+    }
+    if (minimum !== null && minimum !== undefined && v < minimum) throw new Bad(what + ' cannot be less than ' + fmt(minimum) + '.');
+    if (maximum !== null && v > maximum) throw new Bad(what + ' is too large (the most is ' + fmt(maximum) + ').');
+    return v;
+  }
+  // the number in a box as the exact fraction that was typed (1/3 min is one third of a minute, 1.18 is 118/100), or
+  // null when the box is blank or cannot be read. num() reads the same text with the same reader and does the
+  // refusing; this is what the labor dollars are worked from (process_calc.exact).
+  function exact(text, unit) {
+    var read;
+    try { read = typedRead(text, 'value', unit === undefined ? null : unit); } catch (e) { if (e && e.bad) return null; throw e; }
+    if (read === null) return null;
+    return read.factor === 'ft-to-in' ? qMul(read.q, qInt(12)) : (read.factor === 'in-to-ft' ? qDiv(read.q, qInt(12)) : read.q);
+  }
+  // a count: pieces, how many, coats. A whole number or it is refused (1.5 columns is not a count)
+  function whole(text, what, minimum, maximum, blank) {
+    var v = num(text, what, minimum, maximum, blank);
+    if (v !== null && v !== Math.trunc(v)) throw new Bad(what + ' must be a whole number.');
+    return v;
+  }
+  function field(form) { return function (k) { var v = form[k]; return (v === null || v === undefined ? '' : String(v)).trim(); }; }
+
+  // ---------------------------------------------------------------- pipe (shared by welding and painting)
+  // Nominal pipe size -> outside diameter, inches (ASME B36.10M). A "3 inch" pipe is 3.500" outside.
+  var PIPE_SIZES = ['1/2', '3/4', '1', '1-1/4', '1-1/2', '2', '2-1/2', '3', '3-1/2', '4', '5', '6'];
+  var PIPE_OD = { '1/2': 0.840, '3/4': 1.050, '1': 1.315, '1-1/4': 1.660, '1-1/2': 1.900, '2': 2.375, '2-1/2': 2.875,
+    '3': 3.500, '3-1/2': 4.000, '4': 4.500, '5': 5.563, '6': 6.625 };
+  var PIPE_WALL = {
+    '10': { '1/2': 0.083, '3/4': 0.083, '1': 0.109, '1-1/4': 0.109, '1-1/2': 0.109, '2': 0.109, '2-1/2': 0.120,
+      '3': 0.120, '3-1/2': 0.120, '4': 0.120, '5': 0.134, '6': 0.134 },
+    '40': { '1/2': 0.109, '3/4': 0.113, '1': 0.133, '1-1/4': 0.140, '1-1/2': 0.145, '2': 0.154, '2-1/2': 0.203,
+      '3': 0.216, '3-1/2': 0.226, '4': 0.237, '5': 0.258, '6': 0.280 },
+    '80': { '1/2': 0.147, '3/4': 0.154, '1': 0.179, '1-1/4': 0.191, '1-1/2': 0.200, '2': 0.218, '2-1/2': 0.276,
+      '3': 0.300, '3-1/2': 0.318, '4': 0.337, '5': 0.375, '6': 0.432 }
+  };
+  var PIPE_SCHEDULES = ['40', '80', '10'];
+  var NPS_BY_VALUE = {};
+  PIPE_SIZES.forEach(function (key) {
+    var parts = key.split('-'), whole = parts[0], frac = parts[1] || '';
+    if (whole.indexOf('/') >= 0) { frac = whole; whole = '0'; }
+    var nd = frac.split('/'), value = Number(whole) + (nd[1] ? Number(nd[0]) / Number(nd[1]) : 0);
+    NPS_BY_VALUE[fixed(value, 4)] = key;
+  });
+  function pipe(nps, schedule, what) {
+    if (what === undefined) what = 'Pipe';
+    var text = (nps === null || nps === undefined ? '' : String(nps)).trim(), key = null;
+    if (!text) throw new Bad(what + ': pick the pipe size.');
+    try { key = NPS_BY_VALUE[fixed(num(text, what, 0, 100, undefined, 'in'), 4)] || null; } catch (e) { if (!e.bad) throw e; key = null; }
+    if (key === null) {
+      throw new Bad(what + ': "' + text.slice(0, 20) + '" is not a pipe size in the list (1/2 to 6 inch nominal). ' +
+        'For anything else, type the outside diameter instead.');
+    }
+    var sch = (schedule === null || schedule === undefined ? '' : String(schedule)).replace(/^\s*(?:sch(?:edule)?\.?)?\s*/i, '').trim() || '40';
+    if (!has(PIPE_WALL, sch)) throw new Bad(what + ': pick schedule 10, 40 or 80.');
+    var od = PIPE_OD[key], name = key + '" sch ' + sch + ' pipe';
+    return { nps: key, schedule: sch, od: od, wall: PIPE_WALL[sch][key], name: name, label: name + ', ' + fixed(od, 3) + '" OD' };
+  }
+  function pipeChoices() { return PIPE_SIZES.map(function (k) { return [k, k + '" pipe (' + fixed(PIPE_OD[k], 3) + '" OD)']; }); }
+
+  // ---------------------------------------------------------------- labor, price, the cost bar
+  // Labor dollars in exact fractions, never binary fractions and never from a rounded time (process_calc.labor_dollars):
+  // cents = minutes × ($ an hour) × 100 ÷ 60 as one fraction, rounded once, half up. 1.18 min at $75.00/h is exactly
+  // $1.475 and gives 148 cents; 1/3 min at $74.70/h is exactly $0.415 and gives 42.
+  function laborCents(minutes, rate) {
+    var m = rational(minutes), r = rational(rate);
+    if (m.n <= B0 || r.n <= B0) return 0;
+    var top = m.n * r.n * BigInt(100), den = m.d * r.d * BigInt(60);
+    return Number((B2 * top + den) / (B2 * den));
+  }
+  // time in ``minutes`` (what the calculators give) and the same time as an exact fraction in ``exactMinutes``
+  // (exactSum); ``hours`` alone is taken as hours × 60. rates.exact = {cost_rate, sell_rate} carries a rate typed
+  // as a fraction; without it a rate is the decimal it prints as.
+  function laborFigures(rates, hours, minutes, exactMinutes) {
+    rates = rates || {};
+    var cost = rates.cost_rate, sell = rates.sell_rate, ex = rates.exact || {};
+    var mins = (minutes !== undefined && minutes !== null) ? Number(minutes) : Number(hours || 0) * 60;
+    if (!(mins > 0) || !isFinite(mins)) mins = 0;
+    var q = isQ(exactMinutes) ? exactMinutes : rational(mins);      // no fraction was carried: the minutes as the decimal they print as
+    if (q.n < B0) q = Q(B0, B1);
+    var exactHours = mins / 60;                  // ``hours`` (hundredths) is for display only: the dollars come from the exact minutes
+    return { hours: roundHours(exactHours), hours_exact: exactHours, minutes: mins, minutes_exact: q, cost_rate: cost ? Number(cost) : null, sell_rate: sell ? Number(sell) : null,
+      cost: cost ? laborCents(q, isQ(ex.cost_rate) ? ex.cost_rate : cost) : null, sell: sell ? laborCents(q, isQ(ex.sell_rate) ? ex.sell_rate : sell) : null };
+  }
+  function markupUsed(settings, rates, typed) {
+    if (typed) return [Number(typed), 'typed for this estimate'];
+    if (settings[MARKUP_KEY]) return [Number(settings[MARKUP_KEY]), 'Calculators default (shop defaults below)'];
+    var m = (rates || {}).markup;
+    if (m) return [Number(m), 'the shop labor markup (Settings › Shop labor)'];
+    return [DEFAULT_MARKUP, 'built-in 1.6 (no markup is set for this company)'];
+  }
+  // tenths of a percent of num / den, half away from zero (Decimal ROUND_HALF_UP on the exact quotient)
+  function pctTenths(n, d) {
+    var neg = (n < 0) !== (d < 0), a = Math.abs(n) * 1000, b = Math.abs(d), q = Math.floor(a / b), r = a - q * b;
+    if (2 * r >= b) q += 1;
+    return (neg ? -q : q) / 10;
+  }
+  // the job's minimum charge: typed on the page, else the default, else null (none)
+  function minimumUsed(settings, typed) {
+    var value = (typed !== null && typed !== undefined) ? typed : settings[MIN_CHARGE_KEY];
+    return value ? Number(value) : null;
+  }
+  // the piece counts the one-piece-or-fifty table shows: 1, 5, 10, 25, 50 and this job's own count, in order
+  function scaleQuantities(pieces) {
+    var out = SCALE_QUANTITIES.slice();
+    if (pieces && pieces === Math.trunc(pieces) && pieces >= 1 && pieces <= 1e6 && out.indexOf(pieces) < 0) out.push(pieces);
+    return out.sort(function (a, b) { return a - b; });
+  }
+  function scaleRow(qty, tot, fixedMinutes, yours) {
+    return { qty: qty, yours: yours, total: tot.total, per_piece: tot.per_piece, price: tot.price, price_per_piece: tot.price_per_piece,
+      price_worked: tot.price_worked, min_applied: tot.min_applied, labor_hours: tot.labor.hours, fixed_minutes: fixedMinutes };
+  }
+  // minimum: the job's minimum charge. The suggested price is the larger of the worked-out price and it.
+  function totals(parts, labor, markup, markupFrom, pieces, per, minimum) {
+    var rows = parts.map(function (p) { return { key: p[0], name: p[1], amount: money(p[2]) }; });
+    var consumables = rows.reduce(function (s, r) { return s + r.amount; }, 0);
+    var laborKnown = labor.cost !== null;
+    var total = consumables + (laborKnown ? labor.cost : 0);
+    var price = labor.sell !== null ? money(consumables / 100 * markup) + labor.sell : null;
+    var priceWorked = price, floor = minimum ? money(minimum) : null;
+    var minApplied = price !== null && floor !== null && price < floor;
+    if (minApplied) price = floor;
+    pieces = Math.max(Math.trunc(pieces || 1), 1);
+    var out = { rows: rows, consumables: consumables, labor: labor, labor_known: laborKnown, total: total, markup: markup,
+      price_worked: priceWorked, minimum: floor, min_applied: minApplied,
+      min_note: minApplied ? 'Minimum charge applies: the worked-out price was ' + usd(priceWorked) + '.' : null,
+      markup_from: markupFrom, price: price, pieces: pieces, per_piece: money(total / 100 / pieces),
+      price_per_piece: price !== null ? money(price / 100 / pieces) : null, per_unit: null, per_unit_name: null,
+      profit: (price !== null && laborKnown) ? price - total : null, margin_pct: null };
+    if (per && per[1] && per[1] > 0) { out.per_unit_name = per[0]; out.per_unit = total / 100 / per[1]; }
+    if (out.profit !== null && price && price > 0) out.margin_pct = pctTenths(out.profit, price);
+    return out;
+  }
+  function bar(tot, colorKeys) {
+    var parts = tot.rows.map(function (r) { return [r.key, colorKeys[r.key] || 'c4', r.name, r.amount]; });
+    if (tot.labor_known) parts.push(['labor', 'lab', 'Labor', tot.labor.cost]);
+    var whole = parts.reduce(function (s, p) { return s + p[3]; }, 0), legend = [], segs = [];
+    parts.forEach(function (p) {
+      var row = { key: p[0], css: p[1], name: p[2], amount: p[3], pct: whole > 0 ? pctTenths(p[3], whole) : 0, grow: Math.max(p[3] / 100, 0) };
+      legend.push(row);
+      if (p[3] > 0) segs.push(row);
+    });
+    var aria = 'Cost split: ' + legend.map(function (r) { return r.name + ' ' + usd(r.amount) + ' (' + fmt(r.pct, 1) + '%)'; }).join(', ');
+    return { segs: segs, legend: legend, whole: whole, aria: aria };
+  }
+
+  // ---------------------------------------------------------------- typical values (the page's starting numbers)
+  var MATERIALS = { steel: ['Mild steel', 0.284, 'ER70S-6'], stainless: ['Stainless', 0.289, 'ER308L'], aluminum: ['Aluminum', 0.0975, 'ER4043'] };
+  var MATERIAL_ORDER = ['steel', 'stainless', 'aluminum'];
+  var GASES = { c25: ['75/25 Argon/CO2', 'Ar/CO2 75/25'], argon: ['Argon', 'argon'], c2: ['98/2 Argon/CO2', 'Ar/CO2 98/2'],
+    tri: ['90/8/2 Argon/CO2/O2', 'Ar/CO2/O2 90/8/2'] };
+  var GAS_ORDER = ['c25', 'argon', 'c2', 'tri'];
+  var WIRES = [0.030, 0.035, 0.045];
+  var JOINTS = { fillet: 'Fillet', butt: 'Square butt', vbutt: 'V-groove butt' };
+  var SIZES = [0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.5, 0.625, 0.75];
+  // thickness of the thinner part joined: [key, name, inches] (sheet gauges: Manufacturers' Standard Gauge, steel)
+  var THICKNESSES = [["16ga", "16 ga", 0.0598], ["14ga", "14 ga", 0.0747], ["12ga", "12 ga", 0.1046], ["11ga", "11 ga", 0.1196], ["10ga", "10 ga", 0.1345], ["3/16", "3/16\"", 0.1875], ["1/4", "1/4\"", 0.25], ["5/16", "5/16\"", 0.3125], ["3/8", "3/8\"", 0.375], ["1/2", "1/2\"", 0.5]];
+  var THICKNESS_BY_KEY = {}, THICKNESS_NAME = {};
+  THICKNESSES.forEach(function (t) { THICKNESS_BY_KEY[t[0]] = t[2]; THICKNESS_NAME[String(t[2])] = t[1]; });
+  THICKNESS_NAME[String(0.09375)] = '3/32"';
+  // AWS D1.1:2020 Table 7.7 minimum fillet: [base metal thickness up to and including, minimum leg]
+  var MIN_FILLET = [[0.25, 0.125], [0.5, 0.1875], [0.75, 0.25]], MIN_FILLET_OVER = 0.3125, MIN_FILLET_RULE = "AWS D1.1 Table 7.7 minimum fillet";
+  // The settings chart: material -> wire -> rows of [thickness in, arc volts, wire feed in/min, welding amps].
+  // Straight line between rows; the end rows hold beyond the chart. Sources: CHART_SOURCES (see calc_welding.py).
+  var CHART_SOURCES = {
+    "steel": "Lincoln Electric GMAW Welding Guide (C4.200) p. 67, short-circuit fillets, less 2 V for an argon/CO2 mix",
+    "stainless": "Lincoln Electric GMAW Welding Guide (C4.200) p. 74, short-circuit fillets (.030 worked out from .035)",
+    "aluminum": "Hobart Guide for Aluminum Welding p. 15, MIG set-up parameters, 4xxx wire (3/64\" rows for .045)"
+  };
+  var CHART = {
+    steel: {
+      '0.030': [[0.0598, 17.0, 175.0, 80.0], [0.0747, 18.0, 225.0, 100.0], [0.1046, 19.0, 275.0, 115.0], [0.1345, 20.0, 300.0, 130.0]],
+      '0.035': [[0.0598, 17.0, 150.0, 120.0], [0.0747, 18.0, 175.0, 130.0], [0.1046, 19.0, 225.0, 160.0], [0.1345, 20.0, 250.0, 175.0]],
+      '0.045': [[0.1345, 17.0, 125.0, 145.0], [0.1875, 18.0, 150.0, 165.0], [0.25, 19.0, 200.0, 200.0]]
+    },
+    stainless: {
+      '0.030': [[0.0598, 19.5, 262.0, 90.0], [0.0747, 20.5, 344.0, 107.5], [0.1046, 20.5, 425.0, 127.5], [0.1345, 20.5, 425.0, 127.5], [0.1875, 21.5, 493.0, 145.0], [0.25, 22.5, 561.0, 165.0]],
+      '0.035': [[0.0598, 19.5, 192.5, 90.0], [0.0747, 20.5, 252.5, 107.5], [0.1046, 20.5, 312.5, 127.5], [0.1345, 20.5, 312.5, 127.5], [0.1875, 21.5, 362.5, 145.0], [0.25, 22.5, 412.5, 165.0]],
+      '0.045': [[0.1046, 19.5, 112.5, 110.0], [0.1345, 21.0, 162.5, 142.5], [0.1875, 22.0, 235.0, 172.5], [0.25, 22.5, 262.5, 180.0]]
+    },
+    aluminum: {
+      '0.030': [[0.0625, 20.0, 260.0, 90.0], [0.09375, 22.0, 350.0, 110.0], [0.125, 23.0, 450.0, 130.0], [0.1875, 24.0, 550.0, 150.0], [0.25, 24.0, 650.0, 175.0]],
+      '0.035': [[0.0625, 23.0, 300.0, 90.0], [0.125, 24.0, 400.0, 130.0], [0.25, 25.0, 500.0, 170.0]],
+      '0.045': [[0.09375, 25.0, 170.0, 110.0], [0.125, 26.0, 270.0, 150.0], [0.25, 26.0, 320.0, 190.0], [0.375, 27.0, 390.0, 220.0]]
+    }
+  };
+  var ONE_PASS = {"0.030": 0.1875, "0.035": 0.25, "0.045": 0.3125};      // the biggest fillet each wire lays in one pass by hand
+  var V_HALF_ANGLE_TAN = 0.5773502691896257;       // tan(30°) = 1/√3, the very number calc_welding.V_HALF_ANGLE_TAN is written as
+  var ROOT_OPENING = 0.125;
+  var HOWS = {
+    typed: ['I will type the inches', '', '', '', ''],
+    pipe: ['All around a pipe', '', '', '', ''],
+    round: ['All around a round bar', 'Diameter, in', '', '1', ''],
+    tube: ['All around a square / rect. tube', 'Outside size, in', 'Other side, in', '4', '4'],
+    flat: ['Flat bar end', 'Width, in', 'Thickness, in', '3', '3/16'],
+    angle: ['All around an angle end', 'Leg, in', 'Other leg, in', '2', '2'],
+    gusset: ['Gusset / corner brace', 'Brace leg a, in', 'Brace leg b, in', '3', '3']
+  };
+  var HOW_ORDER = ['typed', 'pipe', 'round', 'tube', 'flat', 'angle', 'gusset'];
+  var PARTS = { flat: [['around', 'All around the end'], ['one', 'Across the width, one side'], ['both', 'Across the width, both sides']],
+    gusset: [['one', 'One side of the brace'], ['both', 'Both sides of the brace']] };
+  var COUNT_LABEL = { pipe: 'How many joints', gusset: 'How many braces' };
+  var MAX_DIM = 200;
+  var ROW_FIELDS = ['w_len', 'w_count', 'w_nps', 'w_a', 'w_b'];
+  var DEFAULTS = {
+    calc_markup: null, calc_min_charge: null,
+    calc_weld_volts: 220, calc_weld_machine_eff_pct: 80, calc_weld_kwh: 0.15,
+    calc_weld_wire_steel: 2.75, calc_weld_eff_steel: 95, calc_weld_flow_steel: 30, calc_weld_gas_steel: 'c25',
+    calc_weld_wire_stainless: 12, calc_weld_eff_stainless: 95, calc_weld_flow_stainless: 30, calc_weld_gas_stainless: 'c2',
+    calc_weld_wire_aluminum: 9, calc_weld_eff_aluminum: 90, calc_weld_flow_aluminum: 35, calc_weld_gas_aluminum: 'argon',
+    calc_weld_gas_c25_cyl: 56, calc_weld_gas_c25_cuft: 125, calc_weld_gas_c25_price: null,
+    calc_weld_gas_argon_cyl: 57, calc_weld_gas_argon_cuft: 125, calc_weld_gas_argon_price: null,
+    calc_weld_gas_c2_cyl: 57, calc_weld_gas_c2_cuft: 125, calc_weld_gas_c2_price: null,
+    calc_weld_gas_tri_cyl: 56, calc_weld_gas_tri_cuft: 125, calc_weld_gas_tri_price: null,
+    calc_weld_reinf_pct: 10, calc_weld_wire_waste_pct: 3, calc_weld_gas_waste_pct: 20, calc_weld_other_hour: 3, calc_weld_operator_pct: 30, calc_weld_setup_min: 10, calc_weld_pass_min: 0.5,
+    calc_paint_gal: 45, calc_paint_coverage: 350, calc_paint_brush_pct: 90, calc_paint_air_pct: 40, calc_paint_hvlp_pct: 60,
+    calc_paint_spray_pct: 70, calc_paint_supplies_pct: 15, calc_paint_supplies_job: 0,
+    calc_paint_brush_min: 30, calc_paint_air_min: 20, calc_paint_hvlp_min: 20, calc_paint_spray_min: 12, calc_paint_setup_min: 10,
+    calc_paint_brush_cleanup_min: 5, calc_paint_air_cleanup_min: 15, calc_paint_hvlp_cleanup_min: 15, calc_paint_spray_cleanup_min: 20,
+    calc_paint_solvent_job: 2,
+    // the shop primer: a one-component oil-based (alkyd) metal primer, from its maker's data sheet: 60% volume solids,
+    // 2.0 mils dry film (1604 × 60% ÷ 2 = 481 sq ft a gallon), and no thinner added
+    calc_paint_primer_gal: 45, calc_paint_primer_solids: 60, calc_paint_primer_mils: 2, calc_paint_primer_supplies_pct: 10
+  };
+  function wireKey(wire) { return fixed(wire, 3).slice(2); }                 // 0.035 -> '035'
+  function chartKey(material, wire, n) { return 'calc_weld_chart_' + material + '_' + wireKey(wire) + '_' + n; }
+  WIRES.forEach(function (w) { DEFAULTS['calc_weld_onepass_' + wireKey(w)] = ONE_PASS[fixed(w, 3)]; });
+  MATERIAL_ORDER.forEach(function (m) {
+    WIRES.forEach(function (w) {
+      CHART[m][fixed(w, 3)].forEach(function (row, n) { DEFAULTS[chartKey(m, w, n + 1)] = [row[1], row[2], row[3]]; });
+    });
+  });
+  var DEFAULT_RATES = { cost_rate: 50, sell_rate: 90, markup: null };     // example shop rates the page starts with
+  // exactOf (optional): {key: exact fraction} for settings typed on the page as fractions (settingQ)
+  function settingsWith(overrides, exactOf) {
+    var s = {}, k;
+    for (k in DEFAULTS) if (has(DEFAULTS, k)) s[k] = DEFAULTS[k];
+    for (k in (overrides || {})) if (has(overrides, k)) s[k] = overrides[k];
+    Object.defineProperty(s, 'exact', { value: exactOf || {}, enumerable: false });
+    return s;
+  }
+  // a setting as an exact fraction: the fraction it was typed as when the page carried one, else the decimal it prints as
+  function settingQ(settings, key) {
+    var ex = settings.exact || {};
+    return (has(ex, key) && isQ(ex[key])) ? ex[key] : rational(settings[key]);
+  }
+
+  // ---------------------------------------------------------------- welding
+  function crossSection(joint, size, reinforcement) {
+    if (size <= 0) return 0;
+    var area;
+    if (joint === 'fillet') area = size * size / 2;
+    else if (joint === 'butt') area = size * Math.min(size / 2, ROOT_OPENING);
+    else if (joint === 'vbutt') area = size * size * V_HALF_ANGLE_TAN + size * ROOT_OPENING;
+    else throw new Bad('Pick a joint: fillet, square butt or V-groove butt.');
+    return area * (1 + reinforcement);
+  }
+  function wireLbPerInch(diameter, density) { return PI * ((diameter / 2) * (diameter / 2)) * density; }
+  function depositionRate(wfs, diameter, density, efficiency) { return wfs * 60 * wireLbPerInch(diameter, density) * efficiency; }
+  function gasPrice(settings, gas) {
+    var direct = settings['calc_weld_gas_' + gas + '_price'];
+    if (direct !== null && direct !== undefined) return Number(direct);       // a saved 0 is honored; only a blank falls back to the cylinder
+    var cuft = Number(settings['calc_weld_gas_' + gas + '_cuft'] || 0);
+    return cuft > 0 ? Number(settings['calc_weld_gas_' + gas + '_cyl'] || 0) / cuft : 0;
+  }
+  // ---- thickness -> fillet, settings, passes
+  function thicknessText(thk) { var n = THICKNESS_NAME[String(thk)]; return n || inches(thk) + '"'; }
+  function suggestedSize(joint, thickness) {
+    if (joint !== 'fillet') return thickness;
+    var best = SIZES[0], i;
+    for (i = 0; i < SIZES.length; i++) if (Math.abs(SIZES[i] - thickness) < Math.abs(best - thickness)) best = SIZES[i];
+    return best;
+  }
+  function minFillet(thickness) {
+    var need = MIN_FILLET_OVER, i;
+    for (i = 0; i < MIN_FILLET.length; i++) if (thickness <= MIN_FILLET[i][0]) { need = MIN_FILLET[i][1]; break; }
+    return Math.min(need, thickness);
+  }
+  function chartRows(settings, material, wire) {
+    return CHART[material][fixed(wire, 3)].map(function (row, n) {
+      var v = settings[chartKey(material, wire, n + 1)];
+      return [row[0], Number(v[0]), Number(v[1]), Number(v[2])];
+    });
+  }
+  function machineSettings(settings, material, wire, thickness) {
+    var rows = chartRows(settings, material, wire), first = rows[0], last = rows[rows.length - 1], i, lo, hi, f;
+    if (thickness <= first[0]) return { volts: first[1], wfs: first[2], amps: first[3], at: thickness === first[0] ? 'row' : 'below' };
+    if (thickness >= last[0]) return { volts: last[1], wfs: last[2], amps: last[3], at: thickness === last[0] ? 'row' : 'above' };
+    for (i = 0; i < rows.length - 1; i++) {
+      lo = rows[i]; hi = rows[i + 1];
+      if (lo[0] <= thickness && thickness < hi[0]) {
+        f = (thickness - lo[0]) / (hi[0] - lo[0]);
+        return { volts: lo[1] + (hi[1] - lo[1]) * f, wfs: lo[2] + (hi[2] - lo[2]) * f, amps: lo[3] + (hi[3] - lo[3]) * f,
+          at: thickness === lo[0] ? 'row' : 'between' };
+      }
+    }
+    throw new Bad('The settings chart could not be read.');
+  }
+  function passCount(joint, size, onePass) {
+    var one = onePass * onePass / 2;
+    if (one <= 0) return 1;
+    return Math.max(1, Math.ceil(crossSection(joint, size, 0) / one - 1e-9));
+  }
+  function shapeThickness(how, nps, schedule, b) {
+    var t;
+    if (how === 'pipe') return [pipe(nps, schedule).wall, 'pipe wall'];
+    if (how === 'flat' && !blank(b)) {
+      try { t = num(b, 'thickness', 0, MAX_DIM, undefined, 'in'); } catch (e) { if (e && e.bad) return [null, null]; throw e; }
+      if (t && t <= 4) return [t, 'bar thickness'];
+    }
+    return [null, null];
+  }
+  function dim(text, what, name, notes) {
+    var v = num(text, what + ' ' + name, 0, MAX_DIM, undefined, 'in', notes);
+    if (!v) throw new Bad(what + ': type the ' + name + ' in inches.');
+    return v;
+  }
+  function inText(value) { return fixed(value, 2) + ' in'; }
+  function blank(text) { return String(text === null || text === undefined ? '' : text).trim() === ''; }
+  // [inches of weld on ONE joint, how it was worked out in plain words]
+  function weldLength(how, nps, schedule, a, b, part, what, notes) {
+    if (what === undefined) what = 'Weld';
+    var I = inches, ln, x, y, w, t, d, p;
+    if (how === 'pipe') {
+      p = pipe(nps, schedule, what); ln = PI * p.od;
+      return [ln, p.label + ', all around = ' + inText(ln)];
+    }
+    if (how === 'round') {
+      d = dim(a, what, 'diameter', notes); ln = PI * d;
+      return [ln, I(d) + '" round bar, all around = π × ' + I(d) + ' = ' + inText(ln)];
+    }
+    if (how === 'tube') {
+      x = dim(a, what, 'outside size', notes); y = blank(b) ? x : dim(b, what, 'other side', notes); ln = 2 * (x + y);
+      return [ln, I(x) + ' x ' + I(y) + ' tube, all around = 2 × (' + I(x) + ' + ' + I(y) + ') = ' + inText(ln)];
+    }
+    if (how === 'flat') {
+      w = dim(a, what, 'width', notes); part = part || 'around';
+      if (part === 'around') {
+        t = dim(b, what, 'thickness', notes); ln = 2 * (w + t);
+        return [ln, I(w) + ' x ' + I(t) + ' flat bar end, all around = 2 × (' + I(w) + ' + ' + I(t) + ') = ' + inText(ln)];
+      }
+      if (part === 'one') return [w, I(w) + '" flat bar, across the width on one side = ' + inText(w)];
+      if (part === 'both') return [2 * w, I(w) + '" flat bar, across the width on both sides = 2 × ' + I(w) + ' = ' + inText(2 * w)];
+      throw new Bad(what + ': pick all around, one side or both sides.');
+    }
+    if (how === 'angle') {
+      x = dim(a, what, 'leg', notes); y = blank(b) ? x : dim(b, what, 'other leg', notes); ln = 2 * (x + y);
+      return [ln, I(x) + ' x ' + I(y) + ' angle end, all around = 2 × (' + I(x) + ' + ' + I(y) + ') = ' + inText(ln)];
+    }
+    if (how === 'gusset') {
+      x = dim(a, what, 'brace leg a', notes); y = blank(b) ? x : dim(b, what, 'brace leg b', notes); part = part || 'one';
+      if (part === 'one') { ln = x + y; return [ln, I(x) + ' x ' + I(y) + ' corner brace, both legs, one side = ' + I(x) + ' + ' + I(y) + ' = ' + inText(ln)]; }
+      if (part === 'both') { ln = 2 * (x + y); return [ln, I(x) + ' x ' + I(y) + ' corner brace, both legs, both sides = 2 × (' + I(x) + ' + ' + I(y) + ') = ' + inText(ln)]; }
+      throw new Bad(what + ': pick one side or both sides of the brace.');
+    }
+    throw new Bad(what + ': pick how the weld length is figured.');
+  }
+  var ROW_PICKS = ['w_thk', 'w_size'];
+  // true when weld row i has ANYTHING in it: only a wholly blank row is skipped
+  function weldRowStarted(g, i) {
+    var k, f = ROW_FIELDS.concat(ROW_PICKS);
+    for (k = 0; k < f.length; k++) if (g(f[k] + '_' + i)) return true;
+    var how = g('w_how_' + i), joint = g('w_joint_' + i);
+    return (how !== '' && how !== 'typed') || (joint !== '' && joint !== 'fillet');
+  }
+  // one started weld row -> its object; throws Bad naming the row when anything is missing or cannot be read
+  function weldRow(g, i, notes) {
+    var what = 'Weld ' + i, length = g('w_len_' + i), count = g('w_count_' + i);
+    var how = g('w_how_' + i) || 'typed';
+    if (!has(HOWS, how)) throw new Bad(what + ': pick how the weld length is figured.');
+    var joint = g('w_joint_' + i) || 'fillet';
+    if (!has(JOINTS, joint)) throw new Bad(what + ': pick a joint.');
+    var howText = null, ln;
+    if (how === 'typed') {
+      if (!length) throw new Bad(what + ': type the inches of weld. This row has other entries but no length.');
+      ln = num(length, what + ' inches', 0, 1e6, undefined, 'in', notes);
+    } else {
+      var worked = weldLength(how, g('w_nps_' + i), g('w_sch_' + i), g('w_a_' + i), g('w_b_' + i), g('w_part_' + i), what, notes);
+      ln = worked[0]; howText = worked[1];
+    }
+    if (!(ln > 0)) throw new Bad(what + ': the inches of weld must be more than 0.');
+    var thkText = g('w_thk_' + i), thk = null, thkFrom = null, st;
+    if (thkText) {
+      var tk = thkText.toLowerCase().replace(/ /g, '');
+      thk = has(THICKNESS_BY_KEY, tk) ? THICKNESS_BY_KEY[tk] : num(thkText, what + ' thickness', 0, 4, undefined, 'in', notes);
+      if (!thk) throw new Bad(what + ': the thickness must be more than 0.');
+      thkFrom = 'picked';
+    } else if (how !== 'typed') {
+      st = shapeThickness(how, g('w_nps_' + i), g('w_sch_' + i), g('w_b_' + i));
+      thk = st[0]; thkFrom = st[1];
+    }
+    var sizeText = g('w_size_' + i), suggested = !sizeText && thk !== null;
+    var size = suggested ? suggestedSize(joint, thk) : num(sizeText, what + ' size', null, BIG, 0.25, 'in', notes);
+    if (!(0 < size && size <= 4)) throw new Bad(what + ': the size must be more than 0 and no more than 4 inches.');
+    var n = whole(count, what + ' how many', 1, 1e6, 1);
+    return { row: i, joint: joint, size: size, inches: ln, count: n, how: how, how_text: howText,
+      thk: thk, thk_from: thkFrom, size_suggested: suggested };
+  }
+  function weldParse(form, settings) {
+    var g = field(form), material = g('w_material') || 'steel', i;
+    if (!has(MATERIALS, material)) throw new Bad('Pick a material: mild steel, stainless or aluminum.');
+    var typedWire = num(g('w_wire'), 'Wire size', null, BIG, 0.035), wire = null;
+    for (i = 0; i < WIRES.length; i++) if (Math.abs(WIRES[i] - typedWire) < 1e-6) { wire = WIRES[i]; break; }
+    if (wire === null) throw new Bad('Wire size must be .030, .035 or .045.');
+    var gas = g('w_gas') || settings['calc_weld_gas_' + material];
+    if (!has(GASES, gas)) throw new Bad('Pick a shielding gas.');
+    var rows = [], unfinished = {}, any = false, notes = [];
+    for (i = 1; i <= MAX_ROWS; i++) {
+      if (!weldRowStarted(g, i)) continue;
+      try { rows.push(weldRow(g, i, notes)); } catch (e) { if (!(e && e.bad)) throw e; unfinished[i] = e.message; any = true; }
+    }
+    if (any) throw new Incomplete(unfinished);
+    var pieces = whole(g('w_pieces'), 'Pieces', 1, 1e6, 1);
+    return {
+      material: material, wire: wire, gas: gas, rows: rows, pieces: pieces, notes: notes,
+      extra_lb: num(g('w_extra_lb'), 'Extra weld metal', 0, 1e5, 0, 'lb'),
+      fit_min: num(g('w_fit_min'), 'Fit-up and clean-up minutes a piece', 0, 1e6, 0, 'min'),
+      setup_min: num(g('w_setup_min'), 'Set-up minutes', 0, 1e6, undefined, 'min'),             // for the job; blank = the default
+      min_charge: num(g('w_min_charge'), 'Minimum charge', 0, 1e6, undefined, '$'),
+      wire_price: num(g('w_wire_price'), 'Wire $/lb', 0, 1000, undefined, '$'),
+      gas_price: num(g('w_gas_price'), 'Gas $/cu ft', 0, 100, undefined, '$'),
+      kwh: num(g('w_kwh'), 'Electricity $/kWh', 0, 5, undefined, '$'),
+      wfs: num(g('w_wfs'), 'Wire feed speed', 20, 1500),
+      flow: num(g('w_flow'), 'Gas flow', 0, 200),
+      arc_volts: num(g('w_arc_volts'), 'Arc volts', 10, 45),
+      arc_amps: num(g('w_arc_amps'), 'Welding amps', 10, 600),
+      operator_pct: num(g('w_operator'), 'Operator factor', 1, 100, undefined, '%'),
+      markup: num(g('w_markup'), 'Markup', 1, 20, undefined, 'x'),
+      // the typed times again, as the exact fractions they were typed as (null = blank): labor is priced from these
+      exact: { fit_min: exact(g('w_fit_min'), 'min'), setup_min: exact(g('w_setup_min'), 'min') }
+    };
+  }
+  // The $ per cubic foot of a gas: typed for this run wins; a direct $ per cu ft (0 included) is the shop's own outright;
+  // otherwise it is cylinder $ ÷ cubic feet, TWO figures, and one of each is said as exactly that.
+  function gasSource(gas, own, typed) {
+    own = own || {};
+    var name = GASES[gas][0] + ' gas';
+    if (typed || own['calc_weld_gas_' + gas + '_price']) return sourceEntry(typed, true, name);
+    var cyl = !!own['calc_weld_gas_' + gas + '_cyl'], cuft = !!own['calc_weld_gas_' + gas + '_cuft'];
+    if (cyl === cuft) return sourceEntry(false, cyl, name);
+    if (cyl) {
+      var typCuft = fmt(DEFAULTS['calc_weld_gas_' + gas + '_cuft']);
+      return { kind: MIXED, text: SOURCE_TEXT.setting + ' (cylinder fill) + typical (' + typCuft + ' cu ft cylinder)', note: 'typical ' + typCuft + ' cu ft in a cylinder of ' + name };
+    }
+    var typCyl = fmt(DEFAULTS['calc_weld_gas_' + gas + '_cyl']);
+    return { kind: MIXED, text: 'typical ($' + typCyl + ' cylinder fill) + ' + SOURCE_TEXT.setting + ' (cubic feet)', note: 'typical $' + typCyl + ' cylinder fill of ' + name };
+  }
+  // where each price of a welding estimate comes from: {part: {kind, text}}; own / typed are {key: true} sets
+  function weldPriceSources(material, gas, own, typed) {
+    own = own || {}; typed = typed || {};
+    return {
+      wire: sourceEntry(!!typed.wire, !!own['calc_weld_wire_' + material], MATERIALS[material][0].toLowerCase() + ' wire'),
+      gas: gasSource(gas, own, !!typed.gas),
+      power: sourceEntry(!!typed.power, !!own.calc_weld_kwh, 'electricity rate'),
+      other: sourceEntry(!!typed.other, !!own.calc_weld_other_hour, 'tips, nozzles and discs allowance')
+    };
+  }
+  function weldHasWork(inputs) { return inputs.rows.length > 0 || inputs.extra_lb > 0; }
+  function wireText(wire) { return fixed(wire, 3).replace(/^0+/, ''); }
+  function weldDescribe(res) {
+    var bits = [], pieces = res.pieces;
+    res.lines.forEach(function (ln) {
+      var n = ln.count * pieces;
+      var what = ln.joint === 'fillet' ? inches(ln.size) + '" fillet' : ln.joint_name.toLowerCase() + ' on ' + inches(ln.size) + '" plate';
+      var shape = ln.how_text ? ' (' + ln.how_text.split(' = ')[0] + ')' : '';
+      bits.push(fmt(n) + ' × ' + fmt(ln.inches, 2) + ' in ' + what + shape);
+    });
+    if (res.extra_lb > 0) bits.push(fmt(res.extra_lb * pieces) + ' lb extra weld metal');
+    return bits.join(' + ');
+  }
+  function weldSummary(res, showCost) {
+    var tot = res.totals;
+    var head = 'Welding: ' + weldDescribe(res) + ', ' + res.material + ' ' + wireText(res.wire) + ' MIG, ' + GASES[res.gas][1];
+    if (showCost === false) return head;
+    var tail = tot.labor_known
+      ? 'est. cost ' + usd(tot.total) + ' (consumables ' + usd(tot.consumables) + ', labor ' + fmt(res.labor_hours, 2) + ' h ' + usd(tot.labor.cost) + ')'
+      : 'est. consumables ' + usd(tot.consumables) + ', labor ' + fmt(res.labor_hours, 2) + ' h (no labor cost rate set)';
+    return head + ' — ' + tail;
+  }
+  function weldWarnings(res) {
+    var out = [], t = res.travel_ipm;
+    if (t !== null && t > 40) out.push('That works out to ' + fmt(t, 0) + ' inches a minute of travel, faster than a hand can weld. Check the wire feed speed.');
+    if (t !== null && t < 2) out.push('That works out to only ' + fmt(t, 1) + ' inches a minute of travel (several passes). A bigger wire or a higher wire speed would be normal for a weld this size.');
+    res.lines.forEach(function (ln) {
+      var need = ln.min_fillet;
+      if (need !== null && need !== undefined && ln.size < need - 1e-9) {
+        out.push('Weld ' + ln.row + ': a ' + inches(ln.size) + '" fillet is under the ' + MIN_FILLET_RULE + ' for ' +
+          thicknessText(ln.base_thk) + ' material (' + inches(need) + '").');
+      }
+      if (ln.thk !== null && ln.joint === 'fillet' && ln.size > ln.thk + 0.0626) {
+        out.push('Weld ' + ln.row + ': a ' + inches(ln.size) + '" fillet is bigger than the ' + thicknessText(ln.thk) +
+          ' part it joins. The extra weld metal adds cost, not strength.');
+      }
+    });
+    if (res.material === 'aluminum' && res.gas !== 'argon') out.push('Aluminum MIG is normally run on straight argon.');
+    if (res.material === 'steel' && res.gas === 'argon') out.push('Mild steel MIG is normally run on an argon/CO2 mix, not straight argon.');
+    if (res.material === 'stainless' && (res.gas === 'c25' || res.gas === 'tri')) out.push('Stainless MIG is normally run on 98/2 or a tri-mix; this much CO2 hurts corrosion resistance.');
+    return out;
+  }
+  function settingsText(ln, material, wire, typed) {
+    var what = ln.joint === 'fillet' ? 'fillet' : ln.joint_name.toLowerCase();
+    var size = ln.joint === 'fillet' ? inches(ln.size) + '" ' + what : what + ' on ' + inches(ln.size) + '" plate';
+    var head, text;
+    if (ln.thk !== null) {
+      head = thicknessText(ln.thk) + ' ' + material + ((ln.thk_from && ln.thk_from !== 'picked') ? ' (' + ln.thk_from + ')' : '') +
+        ' → ' + size + (ln.size_suggested ? ' (suggested)' : '');
+    } else head = size + ', no thickness given, so settings for ' + thicknessText(ln.size) + ' ' + material;
+    text = head + ', ' + wireText(wire) + ' at about ' + fmt(ln.volts, 1) + ' V, ' + fmt(ln.wfs, 0) + ' in/min, ' + fmt(ln.amps, 0) + ' A';
+    if (typed) text += ' (settings typed for this estimate)';
+    else if (ln.chart_at === 'above') text += ' (the top of the chart for this wire)';
+    else if (ln.chart_at === 'below') text += ' (the bottom of the chart for this wire)';
+    if (ln.passes > 1) text += ', ' + ln.passes + ' passes';
+    return text;
+  }
+  // the same welds at 1, 5, 10, 25, 50 pieces (and this job's count): set-up is once a job
+  function weldScale(inputs, settings, rates, own) {
+    var out = [];
+    scaleQuantities(inputs.pieces).forEach(function (q) {
+      var r;
+      try { r = weldCompute(inputs, settings, rates, q, own); } catch (e) { if (e && e.bad) return; throw e; }
+      out.push(scaleRow(q, r.totals, r.setup_min, q === inputs.pieces));
+    });
+    return out;
+  }
+  // piecesOverride works the same welds out at another piece count (weldScale)
+  function weldCompute(inputs, settings, rates, piecesOverride, own) {
+    var m = inputs.material, name = MATERIALS[m][0], density = MATERIALS[m][1], filler = MATERIALS[m][2];
+    var wire = inputs.wire, pieces = piecesOverride || inputs.pieces;
+    var setupMin = inputs.setup_min !== null ? inputs.setup_min : Number(settings.calc_weld_setup_min);
+    var fitMin = inputs.fit_min * pieces;
+    var reinf = Number(settings.calc_weld_reinf_pct) / 100;
+    var eff = Number(settings['calc_weld_eff_' + m]) / 100;
+    var flow = inputs.flow !== null ? inputs.flow : Number(settings['calc_weld_flow_' + m]);
+    var supply = Number(settings.calc_weld_volts);
+    var machineEff = Number(settings.calc_weld_machine_eff_pct) / 100;
+    var onePass = Number(settings['calc_weld_onepass_' + wireKey(wire)]);
+    var passMin = Number(settings.calc_weld_pass_min);
+    var kwhPrice = inputs.kwh !== null ? inputs.kwh : Number(settings.calc_weld_kwh);
+    var wirePrice = inputs.wire_price !== null ? inputs.wire_price : Number(settings['calc_weld_wire_' + m]);
+    var gasCuftPrice = inputs.gas_price !== null ? inputs.gas_price : gasPrice(settings, inputs.gas);
+    var operator = (inputs.operator_pct || Number(settings.calc_weld_operator_pct)) / 100;
+    var typed = !!(inputs.wfs || inputs.arc_volts || inputs.arc_amps);
+    function machine(thickness) {
+      var ms = machineSettings(settings, m, wire, thickness);
+      var wfs = inputs.wfs || ms.wfs, volts = inputs.arc_volts || ms.volts, amps = inputs.arc_amps || ms.amps;
+      var kw = machineEff > 0 ? volts * amps / 1000 / machineEff : 0;
+      return { volts: volts, wfs: wfs, amps: amps, at: ms.at, kw: kw, input_amps: supply > 0 ? kw * 1000 / supply : 0,
+        dep_rate: depositionRate(wfs, wire, density, eff) };
+    }
+
+    var lines = [], inchesPiece = 0, lbPiece = 0;
+    inputs.rows.forEach(function (r) {
+      var area = crossSection(r.joint, r.size, reinf), totalIn = r.inches * r.count, lb = area * totalIn * density;
+      inchesPiece += totalIn; lbPiece += lb;
+      lines.push({ row: r.row, joint: r.joint, size: r.size, inches: r.inches, count: r.count, how: r.how, how_text: r.how_text,
+        thk: r.thk, thk_from: r.thk_from, size_suggested: r.size_suggested,
+        area: area, total_inches: totalIn, lb: lb, lb_per_ft: area * 12 * density, joint_name: JOINTS[r.joint] });
+    });
+    lbPiece += inputs.extra_lb;
+    var deposited = lbPiece * pieces, totalInches = inchesPiece * pieces;
+    [deposited, totalInches].forEach(function (value) {
+      if (!isFinite(value) || value > 1e9) throw new Bad('That is more weld than this calculator handles. Check the inches, how many and pieces.');
+    });
+    if (deposited <= 0) setupMin = 0;               // nothing to weld: no set-up either
+    var arcHours = 0, kwh = 0, passMinutes = 0, first = null, ms, hours;
+    lines.forEach(function (ln) {
+      var base = ln.thk !== null ? ln.thk : ln.size, passes, extra;
+      ms = machine(base);
+      first = first || ms;
+      hours = ms.dep_rate > 0 ? ln.lb * pieces / ms.dep_rate : 0;
+      passes = passCount(ln.joint, ln.size, onePass);
+      extra = (passes - 1) * ln.count * pieces * passMin;
+      arcHours += hours;
+      kwh += ms.kw * hours;
+      passMinutes += extra;
+      ln.base_thk = base; ln.volts = ms.volts; ln.wfs = ms.wfs; ln.amps = ms.amps; ln.chart_at = ms.at; ln.kw = ms.kw;
+      ln.input_amps = ms.input_amps; ln.dep_rate = ms.dep_rate; ln.arc_minutes = hours * 60; ln.passes = passes;
+      ln.pass_minutes = extra; ln.min_fillet = (ln.joint === 'fillet' && m === 'steel') ? minFillet(base) : null;
+      ln.settings_text = settingsText(ln, m, wire, typed);
+    });
+    if (inputs.extra_lb > 0) {
+      ms = first || machine(0.25);
+      first = ms;
+      hours = ms.dep_rate > 0 ? inputs.extra_lb * pieces / ms.dep_rate : 0;
+      arcHours += hours;
+      kwh += ms.kw * hours;
+    }
+    if (!isFinite(passMinutes) || passMinutes > 1e9) throw new Bad('That is more weld than this calculator handles. Check the inches, how many and pieces.');
+    var rate = arcHours > 0 ? deposited / arcHours : 0;
+    var wireLb = eff > 0 ? deposited / eff * (1 + Number(settings.calc_weld_wire_waste_pct) / 100) : 0;
+    var gasCuft = flow * arcHours * (1 + Number(settings.calc_weld_gas_waste_pct) / 100);
+    var weldHours = operator > 0 ? arcHours / operator : 0;
+    var laborMinutes = weldHours * 60 + fitMin + passMinutes + setupMin;
+    var one = lines.every(function (ln) { return ln.volts === lines[0].volts && ln.wfs === lines[0].wfs && ln.amps === lines[0].amps; });
+    var top = lines.length ? Math.max.apply(null, lines.map(function (ln) { return ln.kw; })) : (first ? first.kw : 0);
+    var parts = [['wire', 'Wire', wireLb * wirePrice], ['gas', 'Shielding gas', gasCuft * gasCuftPrice],
+      ['power', 'Electricity', kwh * kwhPrice], ['other', 'Tips, nozzles, discs', arcHours * Number(settings.calc_weld_other_hour)]];
+    // the same time as one exact fraction, which the dollars are worked from: fit-up, clean-up between passes and
+    // set-up stay the fractions and decimals they were typed and saved as; the arc time has π in it and is a Number
+    var typedQ = inputs.exact || {}, piecesQ = rational(pieces), passQ = Q(B0, B1), setupQ;
+    var fitQ = qMul(isQ(typedQ.fit_min) ? typedQ.fit_min : rational(inputs.fit_min), piecesQ);
+    lines.forEach(function (ln) { passQ = qAdd(passQ, qMul(qMul(qMul(qInt(ln.passes - 1), rational(ln.count)), piecesQ), settingQ(settings, 'calc_weld_pass_min'))); });
+    if (deposited <= 0) setupQ = Q(B0, B1);
+    else if (inputs.setup_min === null) setupQ = settingQ(settings, 'calc_weld_setup_min');
+    else setupQ = isQ(typedQ.setup_min) ? typedQ.setup_min : rational(inputs.setup_min);
+    var labor = laborFigures(rates, null, laborMinutes, exactSum([weldHours * 60, fitQ, passQ, setupQ])), laborHours = labor.hours;
+    var mk = markupUsed(settings, rates, inputs.markup);
+    var tot = totals(parts, labor, mk[0], mk[1], pieces, ['inch of weld', totalInches], minimumUsed(settings, inputs.min_charge));
+    var res = {
+      material: m, material_name: name, filler: filler, wire: wire, gas: inputs.gas, gas_name: GASES[inputs.gas][0], lines: lines,
+      pieces: pieces, extra_lb: inputs.extra_lb, total_inches: totalInches, deposited_lb: deposited, wire_lb: wireLb, dep_rate: rate,
+      arc_hours: arcHours, arc_minutes: arcHours * 60, gas_cuft: gasCuft, kwh: kwh,
+      travel_ipm: (arcHours > 0 && totalInches > 0) ? totalInches / (arcHours * 60) : null,
+      weld_hours: weldHours, fit_min: fitMin, fit_min_piece: inputs.fit_min, setup_min: setupMin, pass_minutes: passMinutes, labor_hours: laborHours, labor_minutes: laborMinutes,
+      // volts = the SUPPLY voltage, amps = the most the welder draws from it on this job ("220 V × 20 A input")
+      used: { wfs: (one && first) ? first.wfs : null, arc_volts: (one && first) ? first.volts : null,
+        arc_amps: (one && first) ? first.amps : null, settings_typed: typed, flow: flow, volts: supply,
+        amps: supply > 0 ? top * 1000 / supply : 0, kw: top, machine_eff_pct: machineEff * 100, kwh_price: kwhPrice,
+        wire_price: wirePrice, gas_price: gasCuftPrice, operator_pct: operator * 100, eff_pct: eff * 100, reinf_pct: reinf * 100,
+        one_pass: onePass, pass_min: passMin },
+      totals: tot, bar: bar(tot, { wire: 'c1', gas: 'c2', power: 'c3', other: 'c4' })
+    };
+    res.sources = weldPriceSources(m, inputs.gas, own, { wire: inputs.wire_price !== null, gas: inputs.gas_price !== null, power: inputs.kwh !== null });
+    res.notes = (inputs.notes || []).slice();
+    res.warnings = weldWarnings(res);
+    res.summary = weldSummary(res, true);
+    return res;
+  }
+
+  // ---------------------------------------------------------------- painting
+  // designation: [depth d, flange width bf, web thickness tw] inches (AISC Shapes Database)
+  var BEAMS = {
+    'W4x13': [4.16, 4.06, 0.280],
+    'W5x16': [5.01, 5.00, 0.240], 'W5x19': [5.15, 5.03, 0.270],
+    'W6x9': [5.90, 3.94, 0.170], 'W6x12': [6.03, 4.00, 0.230], 'W6x15': [5.99, 5.99, 0.230], 'W6x16': [6.28, 4.03, 0.260],
+    'W6x20': [6.20, 6.02, 0.260], 'W6x25': [6.38, 6.08, 0.320],
+    'W8x10': [7.89, 3.94, 0.170], 'W8x13': [7.99, 4.00, 0.230], 'W8x15': [8.11, 4.02, 0.245], 'W8x18': [8.14, 5.25, 0.230],
+    'W8x21': [8.28, 5.27, 0.250], 'W8x24': [7.93, 6.50, 0.245], 'W8x28': [8.06, 6.54, 0.285], 'W8x31': [8.00, 8.00, 0.285],
+    'W8x35': [8.12, 8.02, 0.310], 'W8x40': [8.25, 8.07, 0.360], 'W8x48': [8.50, 8.11, 0.400], 'W8x58': [8.75, 8.22, 0.510],
+    'W8x67': [9.00, 8.28, 0.570],
+    'W10x12': [9.87, 3.96, 0.190], 'W10x15': [9.99, 4.00, 0.230], 'W10x17': [10.11, 4.01, 0.240], 'W10x19': [10.24, 4.02, 0.250],
+    'W10x22': [10.17, 5.75, 0.240], 'W10x26': [10.33, 5.77, 0.260], 'W10x30': [10.47, 5.81, 0.300], 'W10x33': [9.73, 7.96, 0.290],
+    'W10x39': [9.92, 7.99, 0.315], 'W10x45': [10.10, 8.02, 0.350], 'W10x49': [9.98, 10.00, 0.340], 'W10x54': [10.09, 10.03, 0.370],
+    'W10x60': [10.22, 10.08, 0.420], 'W10x68': [10.40, 10.13, 0.470],
+    'W12x14': [11.91, 3.97, 0.200], 'W12x16': [11.99, 3.99, 0.220], 'W12x19': [12.16, 4.01, 0.235], 'W12x22': [12.31, 4.03, 0.260],
+    'W12x26': [12.22, 6.49, 0.230], 'W12x30': [12.34, 6.52, 0.260], 'W12x35': [12.50, 6.56, 0.300], 'W12x40': [11.94, 8.01, 0.295],
+    'W12x45': [12.06, 8.05, 0.335], 'W12x50': [12.19, 8.08, 0.370], 'W12x53': [12.06, 10.00, 0.345], 'W12x58': [12.19, 10.01, 0.360],
+    'W12x65': [12.12, 12.00, 0.390],
+    'W14x22': [13.74, 5.00, 0.230], 'W14x26': [13.91, 5.03, 0.255], 'W14x30': [13.84, 6.73, 0.270], 'W14x34': [13.98, 6.75, 0.285],
+    'W14x38': [14.10, 6.77, 0.310], 'W14x43': [13.66, 8.00, 0.305], 'W14x48': [13.79, 8.03, 0.340], 'W14x53': [13.92, 8.06, 0.370],
+    'W16x26': [15.69, 5.50, 0.250], 'W16x31': [15.88, 5.53, 0.275], 'W16x36': [15.86, 6.99, 0.295], 'W16x40': [16.01, 7.00, 0.305],
+    'W16x67': [16.33, 10.24, 0.395],
+    'S3x7.5': [3.00, 2.51, 0.349], 'S4x7.7': [4.00, 2.66, 0.193], 'S6x12.5': [6.00, 3.33, 0.232], 'S6x17.25': [6.00, 3.57, 0.465],
+    'S8x18.4': [8.00, 4.00, 0.271], 'S12x31.8': [12.00, 5.00, 0.350]
+  };
+  var BEAM_KEY = {};
+  Object.keys(BEAMS).forEach(function (k) { BEAM_KEY[k.toUpperCase()] = k; });
+  var SHAPES = {
+    pipe: ['Pipe (nominal size + schedule)', 'pick the pipe size and schedule', ''],
+    round: ['Round, by OUTSIDE diameter (OD)', 'OUTSIDE diameter in inches (a 3" pipe is 3-1/2" OD)', '3-1/2 OD'],
+    beam: ['W or S beam', 'the beam size', 'W8x18'],
+    tube: ['Square / rectangular tube', 'outside size, inches', '4 x 4'],
+    angle: ['Angle', 'leg x leg, inches', '3 x 3'],
+    channel: ['Channel', 'depth x flange width, inches', '6 x 2'],
+    flat: ['Flat / plate', 'width x thickness, inches', '6 x 1/2'],
+    area: ['My own number', 'sq ft per piece (length not used)', '25']
+  };
+  var SHAPE_ORDER = ['pipe', 'round', 'beam', 'tube', 'angle', 'channel', 'flat', 'area'];
+  var METHODS = { brush: 'Brush / roller', air: 'Air spray gun, gravity-feed cup', hvlp: 'HVLP spray gun', spray: 'Airless spray' };
+  var METHOD_ORDER = ['brush', 'air', 'hvlp', 'spray'];
+  // which paint: '' = the shop's usual paint (price and can coverage), 'primer' = the shop primer (coverage from its data sheet, no thinner)
+  var PAINTS = { '': 'Shop paint (the can figure)', primer: 'Shop primer (oil-based)' };
+  var GALLON_SQFT_PER_MIL = 1604;
+
+  function two(size, what, notes) {
+    var parts = size.trim().split(/\s*(?:[xX×*]|\bby\b)\s*/);
+    if (parts.length === 1) parts = [parts[0], parts[0]];
+    if (parts.length !== 2 || parts[0] === '' || parts[1] === '') throw new Bad(what + ': type two sizes like 4 x 4.');
+    var a = num(parts[0], what, 0, 200, undefined, 'in', notes), b = num(parts[1], what, 0, 200, undefined, 'in', notes);
+    if (!a || !b) throw new Bad(what + ': both sizes must be more than zero.');
+    return [a, b];
+  }
+  function beamKey(text) { return BEAM_KEY[String(text || '').toUpperCase().replace(/ /g, '').replace(/×/g, 'X')] || null; }
+  // [sq ft of surface per foot of length, label]
+  function sqftPerFoot(shape, size, what, nps, schedule, notes) {
+    if (what === undefined) what = 'Size';
+    size = String(size || '').trim();
+    if (shape === 'beam') {
+      var key = beamKey(size);
+      if (!key) throw new Bad(what + ': "' + size.slice(0, 20) + '" is not a beam in the list. Pick one like W8x18, or use "My own number".');
+      var d = BEAMS[key][0], bf = BEAMS[key][1], tw = BEAMS[key][2];
+      return [(2 * d + 4 * bf - 2 * tw) / 12, key + ' beam'];
+    }
+    if (shape === 'pipe') {
+      if (blank(nps)) {
+        throw new Bad(what + ': pick the pipe size (a 3" pipe is 3-1/2" outside). To type an outside diameter ' +
+          'instead, choose "Round, by OUTSIDE diameter (OD)".');
+      }
+      var p = pipe(nps, schedule, what);
+      return [PI * p.od / 12, p.name + ' (' + fixed(p.od, 3) + '" OD)'];
+    }
+    if (shape === 'round') {
+      var od = num(size.replace(/\s*o\.?d\.?\s*$/i, ''), what, 0, 200, undefined, 'in', notes);
+      if (!od) throw new Bad(what + ': type the outside diameter in inches, like 3-1/2.');
+      return [PI * od / 12, inches(od) + '" OD round'];
+    }
+    if (shape === 'tube' || shape === 'angle' || shape === 'channel' || shape === 'flat') {
+      var ab = two(size, what, notes), a = ab[0], b = ab[1];
+      if (shape === 'tube') return [2 * (a + b) / 12, inches(a) + ' x ' + inches(b) + ' tube'];
+      if (shape === 'angle') return [2 * (a + b) / 12, inches(a) + ' x ' + inches(b) + ' angle'];
+      if (shape === 'channel') return [(2 * a + 4 * b) / 12, inches(a) + ' x ' + inches(b) + ' channel'];
+      return [2 * (a + b) / 12, inches(a) + ' x ' + inches(b) + ' flat'];
+    }
+    throw new Bad('Pick what is being painted.');
+  }
+  // the same figure as sqftPerFoot as an exact fraction, for the shapes whose surface is plain arithmetic on what was
+  // typed or tabled (beam, tube, angle, channel, flat). null for a pipe or a round (π) and for anything refused.
+  function sqftPerFootExact(shape, size) {
+    size = String(size || '').trim();
+    if (shape === 'beam') {
+      var key = beamKey(size);
+      if (!key) return null;
+      var d = rational(BEAMS[key][0]), bf = rational(BEAMS[key][1]), tw = rational(BEAMS[key][2]);
+      return qDiv(qAdd(qAdd(qMul(qInt(2), d), qMul(qInt(4), bf)), qMul(qInt(-2), tw)), qInt(12));
+    }
+    if (shape === 'tube' || shape === 'angle' || shape === 'channel' || shape === 'flat') {
+      var parts = size.split(/\s*(?:[xX×*]|\bby\b)\s*/);
+      if (parts.length === 1) parts = [parts[0], parts[0]];
+      if (parts.length !== 2) return null;
+      var a = exact(parts[0], 'in'), b = exact(parts[1], 'in');
+      if (a === null || b === null) return null;
+      return shape === 'channel' ? qDiv(qAdd(qMul(qInt(2), a), qMul(qInt(4), b)), qInt(12)) : qDiv(qMul(qInt(2), qAdd(a, b)), qInt(12));
+    }
+    return null;
+  }
+  function coverageFromSolids(solidsPct, dryMils) {
+    if (!solidsPct || !dryMils || dryMils <= 0) return null;
+    return GALLON_SQFT_PER_MIL * (solidsPct / 100) / dryMils;
+  }
+  // true when piece row i has ANYTHING in it: only a wholly blank row is skipped
+  function paintRowStarted(g, i) {
+    var shape = g('p_shape_' + i);
+    return !!(g('p_size_' + i) || g('p_len_' + i) || g('p_count_' + i) || g('p_nps_' + i) || (shape !== '' && shape !== 'pipe'));
+  }
+  // one started piece row -> its object; throws Bad naming the row when anything is missing or cannot be read
+  function paintRow(g, i, notes) {
+    var size = g('p_size_' + i), length = g('p_len_' + i), count = g('p_count_' + i), nps = g('p_nps_' + i), sch = g('p_sch_' + i);
+    var shape = g('p_shape_' + i) || 'pipe', what = 'Piece ' + i;
+    if (!has(SHAPES, shape)) throw new Bad(what + ': pick what is being painted.');
+    var od = (shape === 'pipe' && nps) ? pipe(nps, sch, what).od : null;
+    var n = whole(count, what + ' how many', 1, 1e6, 1), each, label, ln, perFt, eachQ = null;
+    if (shape === 'area') {
+      if (!size) throw new Bad(what + ': type the square feet a piece. This row has other entries but no size.');
+      each = num(size, what + ' sq ft', 0, 1e7);
+      eachQ = exact(size);
+      label = fmt(each) + ' sq ft piece'; ln = null; perFt = null;
+    } else {
+      if (shape !== 'pipe' && !size) throw new Bad(what + ': type ' + SHAPES[shape][1] + ' (like ' + SHAPES[shape][2] + ').');
+      var pf = sqftPerFoot(shape, size, what, nps, sch, notes);
+      perFt = pf[0]; label = pf[1];
+      if (shape === 'pipe') size = label;
+      if (!length) throw new Bad(what + ': type the length in feet. This row has other entries but no length.');
+      ln = num(length, what + ' length', 0, 1e5, undefined, 'ft', notes);
+      each = perFt * ln;
+      var perFtQ = sqftPerFootExact(shape, size), lnQ = exact(length, 'ft');
+      eachQ = (perFtQ !== null && lnQ !== null) ? qMul(perFtQ, lnQ) : null;
+    }
+    if (!(each > 0)) throw new Bad(what + ': the ' + (shape === 'area' ? 'square feet' : 'length') + ' must be more than 0.');
+    return { row: i, od: od, shape: shape, size: size, label: label, length_ft: ln, count: n, sqft_per_ft: perFt,
+      sqft_each: each, sqft: each * n,
+      // the surface as an exact fraction when it is plain arithmetic on what was typed; null when π is in it
+      sqft_exact: eachQ !== null ? qMul(eachQ, rational(n)) : null };
+  }
+  function paintParse(form, settings) {
+    var g = field(form), rows = [], unfinished = {}, any = false, notes = [];
+    for (var i = 1; i <= MAX_ROWS; i++) {
+      if (!paintRowStarted(g, i)) continue;
+      try { rows.push(paintRow(g, i, notes)); } catch (e) { if (!(e && e.bad)) throw e; unfinished[i] = e.message; any = true; }
+    }
+    if (any) throw new Incomplete(unfinished);
+    var method = g('p_method') || 'brush';
+    if (!has(METHODS, method)) throw new Bad('Pick how the paint goes on: brush/roller, an air spray gun, HVLP or airless.');
+    var paint = g('p_paint');
+    if (!has(PAINTS, paint)) throw new Bad('Pick which paint: the shop paint or the shop primer.');
+    var coats = whole(g('p_coats'), 'Coats', 1, 20, 1);
+    return {
+      rows: rows, method: method, paint: paint, coats: coats, notes: notes,
+      paint_gal: num(g('p_gal'), 'Paint $/gallon', 0, 5000, undefined, '$'),
+      coverage: num(g('p_coverage'), 'Coverage', 10, 5000),
+      solids_pct: num(g('p_solids'), 'Volume solids', 1, 100, undefined, '%'),
+      mils: num(g('p_mils'), 'Dry film mils', 0.1, 100),
+      labor_min_piece: num(g('p_min_piece'), 'Minutes per piece', 0, 1e5, undefined, 'min'),
+      setup_min: num(g('p_setup_min'), 'Set-up minutes', 0, 1e5, undefined, 'min'),             // for the job; blank = the default
+      cleanup_min: num(g('p_cleanup_min'), 'Clean-up minutes', 0, 1e5, undefined, 'min'),
+      min_charge: num(g('p_min_charge'), 'Minimum charge', 0, 1e6, undefined, '$'),
+      markup: num(g('p_markup'), 'Markup', 1, 20, undefined, 'x'),
+      // the typed times again, as the exact fractions they were typed as (null = blank): labor is priced from these
+      exact: { labor_min_piece: exact(g('p_min_piece'), 'min'), setup_min: exact(g('p_setup_min'), 'min'), cleanup_min: exact(g('p_cleanup_min'), 'min') }
+    };
+  }
+  // where the paint price comes from: a typical one is named with its figure ('typical $45 paint')
+  function paintPriceSources(paint, price, own, typed) {
+    var primer = paint === 'primer';
+    return { paint: sourceEntry(!!(typed || {}).paint, !!(own || {})[primer ? 'calc_paint_primer_gal' : 'calc_paint_gal'], '$' + fmt(price) + ' ' + (primer ? 'primer' : 'paint')) };
+  }
+  function paintHasWork(inputs) { return inputs.rows.length > 0; }
+  function paintDescribe(res) {
+    return res.rows.map(function (r) {
+      return r.shape === 'area' ? fmt(r.count) + ' × ' + fmt(r.sqft_each) + ' sq ft' : fmt(r.count) + ' × ' + r.label + ' ' + fmt(r.length_ft) + ' ft';
+    }).join(' + ');
+  }
+  function paintSummary(res, showCost) {
+    var tot = res.totals, coats = res.coats === 1 ? 'one coat' : res.coats + ' coats';
+    if (res.paint === 'primer') coats += ' of shop primer';
+    var head = 'Painting: ' + paintDescribe(res) + ', ' + coats + ', ' + res.method_name.toLowerCase() + ' (' + fmt(res.sqft, 1) + ' sq ft, ' + fmt(res.gallons, 2) + ' gal)';
+    if (showCost === false) return head;
+    var tail = tot.labor_known
+      ? 'est. cost ' + usd(tot.total) + ' (paint & supplies ' + usd(tot.consumables) + ', labor ' + fmt(res.labor_hours, 2) + ' h ' + usd(tot.labor.cost) + ')'
+      : 'est. paint & supplies ' + usd(tot.consumables) + ', labor ' + fmt(res.labor_hours, 2) + ' h (no labor cost rate set)';
+    return head + ' — ' + tail;
+  }
+  // the same mix of pieces at 1, 5, 10, 25, 50 (and this job's count): set-up and clean-up are once a job
+  function paintScale(inputs, settings, rates, ownKeys) {
+    var own = 0, out = [];
+    inputs.rows.forEach(function (r) { own += r.count; });
+    scaleQuantities(own).forEach(function (q) {
+      var r;
+      try { r = paintCompute(inputs, settings, rates, q, ownKeys); } catch (e) { if (e && e.bad) return; throw e; }
+      out.push(scaleRow(q, r.totals, r.setup_min + r.cleanup_min, q === own));
+    });
+    return out;
+  }
+  // The job's labor minutes as one exact fraction: what the dollars are worked from (calc_painting.exact_minutes).
+  // Typed times stay the fractions they were typed as (1/3 min a piece is one third, never 0.333333); settings are the
+  // decimals they are saved as; a surface that is plain arithmetic (sq ft typed, flats, tubes, beams) stays exact
+  // through minutes per 100 sq ft. Only a surface with π in it (pipe, round) comes in as the Number it was figured as.
+  function paintExactMinutes(inputs, settings, pieces, own, sqft, paintMin) {
+    var method = inputs.method, coats = qInt(inputs.coats), typedQ = inputs.exact || {}, painting;
+    var scale = own > 0 ? qDiv(rational(pieces), rational(own)) : Q(B1, B1);      // 1 unless paintScale asks for another count
+    function time(key, setting) {
+      if (inputs[key] === null) return settingQ(settings, setting);
+      return isQ(typedQ[key]) ? typedQ[key] : rational(inputs[key]);
+    }
+    if (inputs.labor_min_piece !== null) painting = qMul(qMul(time('labor_min_piece', ''), rational(pieces)), coats);
+    else if (inputs.rows.every(function (r) { return isQ(r.sqft_exact); })) {
+      var surface = Q(B0, B1);
+      inputs.rows.forEach(function (r) { surface = qAdd(surface, r.sqft_exact); });
+      painting = qMul(qDiv(qMul(qMul(surface, scale), coats), qInt(100)), settingQ(settings, 'calc_paint_' + method + '_min'));
+    } else painting = Number(paintMin);
+    if (sqft <= 0) return exactSum([painting]);
+    return exactSum([painting, time('setup_min', 'calc_paint_setup_min'), time('cleanup_min', 'calc_paint_' + method + '_cleanup_min')]);
+  }
+  // piecesOverride works the same mix of pieces out at another count (paintScale): the surface scales with it
+  function paintCompute(inputs, settings, rates, piecesOverride, ownKeys) {
+    var method = inputs.method, primer = inputs.paint === 'primer', coats = inputs.coats, sqft = 0, own = 0, pieces;
+    inputs.rows.forEach(function (r) { sqft += r.sqft; });
+    inputs.rows.forEach(function (r) { own += r.count; });
+    if (piecesOverride !== undefined && piecesOverride !== null && own > 0) { sqft = sqft * (piecesOverride / own); pieces = piecesOverride; }
+    else pieces = own;
+    if (!isFinite(sqft) || sqft > 1e9) throw new Bad('That is more surface than this calculator handles. Check the sizes, lengths and how many.');
+    var bySolids = coverageFromSolids(inputs.solids_pct, inputs.mils);
+    if ((inputs.solids_pct === null) !== (inputs.mils === null)) throw new Bad('To figure coverage from the data sheet, type both the volume solids % and the dry film mils.');
+    var coverage, coverageFrom;
+    if (inputs.coverage !== null) { coverage = inputs.coverage; coverageFrom = 'typed for this estimate'; }
+    else if (bySolids) { coverage = bySolids; coverageFrom = '1604 × ' + fmt(inputs.solids_pct) + '% solids ÷ ' + fmt(inputs.mils) + ' mils'; }
+    else if (primer) {
+      var solids = Number(settings.calc_paint_primer_solids), mils = Number(settings.calc_paint_primer_mils);
+      coverage = coverageFromSolids(solids, mils) || 0;
+      coverageFrom = 'the primer data sheet: 1604 × ' + fmt(solids) + '% solids ÷ ' + fmt(mils) + ' mils';
+    } else { coverage = Number(settings.calc_paint_coverage); coverageFrom = 'the can (shop default)'; }
+    var transfer = Number(settings['calc_paint_' + method + '_pct']) / 100;
+    var practical = coverage * transfer, painted = sqft * coats;
+    var gallons = practical > 0 ? painted / practical : 0;
+    var priceGal = inputs.paint_gal !== null ? inputs.paint_gal : Number(settings[primer ? 'calc_paint_primer_gal' : 'calc_paint_gal']);
+    var paintCost = gallons * priceGal;
+    var suppliesPct = Number(settings[primer ? 'calc_paint_primer_supplies_pct' : 'calc_paint_supplies_pct']);
+    var solvent = (method !== 'brush' && sqft > 0) ? Number(settings.calc_paint_solvent_job) : 0;     // gun-cleaning solvent
+    var supplies = paintCost * suppliesPct / 100 + Number(settings.calc_paint_supplies_job) + solvent;
+    var setupMin = inputs.setup_min !== null ? inputs.setup_min : Number(settings.calc_paint_setup_min), paintMin, laborFrom;
+    var cleanupMin = inputs.cleanup_min !== null ? inputs.cleanup_min : Number(settings['calc_paint_' + method + '_cleanup_min']);
+    if (inputs.labor_min_piece !== null) {
+      paintMin = inputs.labor_min_piece * pieces * coats;
+      laborFrom = fmt(inputs.labor_min_piece) + ' min a piece, typed';
+    } else {
+      var per100 = Number(settings['calc_paint_' + method + '_min']);
+      paintMin = painted / 100 * per100;
+      laborFrom = fmt(per100) + ' min per 100 sq ft (' + METHODS[method].toLowerCase() + ')';
+    }
+    if (sqft <= 0) { setupMin = 0; cleanupMin = 0; }       // nothing to paint: no set-up or clean-up either
+    var laborMinutes = paintMin + setupMin + cleanupMin;
+    var labor = laborFigures(rates, null, laborMinutes, paintExactMinutes(inputs, settings, pieces, own, sqft, paintMin)), laborHours = labor.hours;
+    var mk = markupUsed(settings, rates, inputs.markup);
+    var pieceCount = (pieces === Math.trunc(pieces) && pieces >= 1) ? pieces : 1;
+    var tot = totals([['paint', primer ? 'Primer' : 'Paint', paintCost], ['supplies', primer ? 'Supplies (no thinner)' : 'Thinner & supplies', supplies]],
+      labor, mk[0], mk[1], pieceCount, ['sq ft', sqft], minimumUsed(settings, inputs.min_charge));
+    var res = {
+      rows: inputs.rows, method: method, method_name: METHODS[method], paint: inputs.paint, paint_name: PAINTS[inputs.paint],
+      supplies_pct: suppliesPct, cleanup_min: cleanupMin, solvent: solvent, coats: coats, sqft: sqft, painted_sqft: painted, pieces: pieces,
+      coverage: coverage, coverage_from: coverageFrom, transfer_pct: transfer * 100, practical: practical, gallons: gallons,
+      price_gal: priceGal, paint_min: paintMin, setup_min: setupMin, labor_from: laborFrom, labor_hours: laborHours,
+      labor_minutes: laborMinutes, quarts: gallons > 0 ? Math.ceil(gallons * 4 - 1e-9) : 0,
+      totals: tot, bar: bar(tot, { paint: 'c1', supplies: 'c2' }),
+      sources: paintPriceSources(inputs.paint, priceGal, ownKeys, { paint: inputs.paint_gal !== null }), notes: (inputs.notes || []).slice()
+    };
+    res.summary = paintSummary(res, true);
+    return res;
+  }
+
+  // ---------------------------------------------------------------- one call per estimate
+  // tab 'welding' | 'painting'; form {field: text}; settings = settingsWith({...}); rates {cost_rate, sell_rate, markup};
+  // own = the setting keys that are the shop's own figures, not the typical ones (an array; none = all typical).
+  // Returns {error: text} | {error: text, rows: {row: what is wrong}} (a started row is not finished: no total at all)
+  // | {has_work: false} | {has_work: true, result: {...}, summary_plain: text, scale: [rows]}. Never throws on bad input.
+  function estimate(tab, form, settings, rates, own) {
+    try {
+      var welding = tab === 'welding', ownKeys = {};
+      (own || []).forEach(function (k) { ownKeys[k] = true; });
+      var inputs = welding ? weldParse(form || {}, settings) : paintParse(form || {}, settings);
+      if (!(welding ? weldHasWork(inputs) : paintHasWork(inputs))) return { has_work: false };
+      var result = welding ? weldCompute(inputs, settings, rates, undefined, ownKeys) : paintCompute(inputs, settings, rates, undefined, ownKeys);
+      return { has_work: true, result: result, summary_plain: welding ? weldSummary(result, false) : paintSummary(result, false),
+        scale: welding ? weldScale(inputs, settings, rates, ownKeys) : paintScale(inputs, settings, rates, ownKeys) };
+    } catch (e) {
+      if (e && e.bad) return e.rows ? { error: e.message, rows: e.rows } : { error: e.message };
+      throw e;
+    }
+  }
+
+  return {
+    estimate: estimate, settingsWith: settingsWith, DEFAULTS: DEFAULTS, DEFAULT_RATES: DEFAULT_RATES, MAX_ROWS: MAX_ROWS, NUMBER_TEXT_MAX: NUMBER_TEXT_MAX,
+    num: function (text, what, minimum, maximum, blankValue, unit, notes) { try { return num(text, what, minimum, maximum, blankValue, unit, notes); } catch (e) { if (e && e.bad) return NaN; throw e; } },
+    // the same, but the refusal is handed back as {bad: its plain message} so the page can show it
+    read: function (text, what, minimum, maximum, unit, notes) { try { return num(text, what, minimum, maximum, undefined, unit, notes); } catch (e) { if (e && e.bad) return { bad: e.message }; throw e; } },
+    whole: function (text, what, minimum, maximum, blankValue) { try { return whole(text, what, minimum, maximum, blankValue); } catch (e) { if (e && e.bad) return NaN; throw e; } },
+    laborFigures: laborFigures, laborCents: laborCents, exact: exact, rational: rational, exactSum: exactSum, fractionText: qText, SOURCE_TEXT: SOURCE_TEXT, INCOMPLETE_TEXT: INCOMPLETE_TEXT, typicalNote: typicalNote, weldPriceSources: weldPriceSources, paintPriceSources: paintPriceSources,
+    money: money, roundHours: roundHours, centsText: centsText, usd: usd, fmt: fmt, fixed: fixed, inches: inches,
+    pipe: pipe, pipeChoices: pipeChoices, weldLength: weldLength, sqftPerFoot: sqftPerFoot, gasPrice: gasPrice, machineSettings: machineSettings, suggestedSize: suggestedSize, minFillet: minFillet,
+    passCount: passCount, thicknessText: thicknessText, chartKey: chartKey, shapeThickness: shapeThickness,
+    PIPE_SIZES: PIPE_SIZES, PIPE_OD: PIPE_OD, PIPE_WALL: PIPE_WALL, PIPE_SCHEDULES: PIPE_SCHEDULES,
+    MATERIALS: MATERIALS, MATERIAL_ORDER: MATERIAL_ORDER, GASES: GASES, GAS_ORDER: GAS_ORDER, WIRES: WIRES, THICKNESSES: THICKNESSES, CHART: CHART, CHART_SOURCES: CHART_SOURCES, ONE_PASS: ONE_PASS, MIN_FILLET: MIN_FILLET,
+    JOINTS: JOINTS, SIZES: SIZES, HOWS: HOWS, HOW_ORDER: HOW_ORDER, PARTS: PARTS, COUNT_LABEL: COUNT_LABEL,
+    V_HALF_ANGLE_TAN: V_HALF_ANGLE_TAN, ROOT_OPENING: ROOT_OPENING, BEAMS: BEAMS, SHAPES: SHAPES, SHAPE_ORDER: SHAPE_ORDER,
+    METHODS: METHODS, METHOD_ORDER: METHOD_ORDER, PAINTS: PAINTS, SCALE_QUANTITIES: SCALE_QUANTITIES, scaleQuantities: scaleQuantities,
+    coverageFromSolids: coverageFromSolids, GALLON_SQFT_PER_MIL: GALLON_SQFT_PER_MIL
+  };
+})();
+/* JSP-CALC-MATH-END */
+</script>
+<script>
+/* The page itself: builds the form, reads what was typed, asks JSPCalc for the estimate and shows it.
+   No network, no storage, no cookies. The only link out is a mailto the visitor chooses to press. */
+(function () {
+  'use strict';
+  var C = JSPCalc, D = C.DEFAULTS, R = C.DEFAULT_RATES, TYPICAL = C.SOURCE_TEXT.typical, TYPED = C.SOURCE_TEXT.typed, SITE = 'https://tools.jobshoppro.com';
+  var tab = 'welding', shown = { w: 2, p: 2 }, timer = null, lastText = '';
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = text; return e; }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  function option(sel, value, text) { var o = el('option', '', text); o.value = value; sel.appendChild(o); return o; }
+  function val(id) { var e = $(id); return e && !e.disabled ? String(e.value).trim() : ''; }
+  function setVal(id, v) { var e = $(id); if (e) e.value = v; }
+  function cell(cls, labelText, control, key) {
+    var d = el('div', cls || ''), l = el('label', '', labelText);
+    l.htmlFor = control.id; if (key) d.setAttribute('data-cell', key);
+    return add(d, l, control);
+  }
+  function textBox(id, mode, placeholder) { var i = el('input'); i.type = 'text'; i.id = id; i.setAttribute('inputmode', mode || 'decimal'); if (placeholder) i.placeholder = placeholder; return i; }
+  function selectBox(id, pairs, value) { var s = el('select'); s.id = id; pairs.forEach(function (p) { option(s, p[0], p[1]); }); if (value !== undefined) s.value = value; return s; }
+  function show(node, on) { node.hidden = !on; Array.prototype.forEach.call(node.querySelectorAll('input,select'), function (f) { f.disabled = !on; }); }
+  function money(x) { return C.usd(C.money(x)); }
+
+  // ------------------------------------------------------------ the fixed pick lists
+  C.MATERIAL_ORDER.forEach(function (m) { option($('w_material'), m, C.MATERIALS[m][0]); });
+  C.WIRES.forEach(function (w) { option($('w_wire'), C.fixed(w, 3), C.fixed(w, 3).slice(1) + ' solid wire'); });
+  $('w_wire').value = '0.035';
+  option($('w_gas'), '', 'Usual for the material');
+  C.GAS_ORDER.forEach(function (g) { option($('w_gas'), g, C.GASES[g][0]); });
+  C.METHOD_ORDER.forEach(function (m) { option($('p_method'), m, C.METHODS[m]); });
+  ['', 'primer'].forEach(function (k) { option($('p_paint'), k, C.PAINTS[k]); });
+  var beams = el('datalist'); beams.id = 'beams';
+  Object.keys(C.BEAMS).forEach(function (b) { option(beams, b, ''); });
+  document.body.appendChild(beams);
+
+  // ------------------------------------------------------------ weld rows
+  var PIPES = [['', 'Pick the pipe']].concat(C.pipeChoices()), SCHEDULES = C.PIPE_SCHEDULES.map(function (s) { return [s, 'Sch ' + s]; });
+  function weldRow(i) {
+    var row = el('div', 'row'); row.id = 'w_row_' + i;
+    add(row,
+      cell('', 'Joint', selectBox('w_joint_' + i, Object.keys(C.JOINTS).map(function (k) { return [k, C.JOINTS[k]]; }), 'fillet')),
+      cell('', 'Weld size', selectBox('w_size_' + i, [['', 'Suggested']].concat(C.SIZES.map(function (s) { return [C.inches(s), C.inches(s) + '"']; })), '')),
+      cell('wide', 'Thickness of the thinner part', selectBox('w_thk_' + i, [['', 'From the shape, or not given']].concat(C.THICKNESSES.map(function (t) { return [t[0], t[1]]; })), '')),
+      cell('wide', 'Inches of weld', selectBox('w_how_' + i, C.HOW_ORDER.map(function (k) { return [k, C.HOWS[k][0]]; }), 'typed')),
+      cell('', 'Inches each', textBox('w_len_' + i), 'typed'),
+      cell('wide', 'Pipe size (nominal)', selectBox('w_nps_' + i, PIPES, ''), 'pipe'),
+      cell('', 'Schedule', selectBox('w_sch_' + i, SCHEDULES, '40'), 'pipe'),
+      cell('', 'Size, in', textBox('w_a_' + i), 'a'),
+      cell('', 'Other size, in', textBox('w_b_' + i), 'b'),
+      cell('', 'Welded where', selectBox('w_part_' + i, [], ''), 'part'),
+      cell('', 'How many', textBox('w_count_' + i, 'numeric', '1'), 'count'),
+      el('p', 'worked'), rowErr());
+    $('w_rows').appendChild(row);
+    $('w_how_' + i).addEventListener('change', function () { syncWeldRow(i, true); });
+    syncWeldRow(i, true);
+  }
+  var A_SHAPES = ['round', 'tube', 'flat', 'angle', 'gusset'], B_SHAPES = ['tube', 'flat', 'angle', 'gusset'];
+  function syncWeldRow(i, rebuild) {
+    var row = $('w_row_' + i), how = $('w_how_' + i).value, h = C.HOWS[how];
+    Array.prototype.forEach.call(row.querySelectorAll('[data-cell]'), function (c) {
+      var k = c.getAttribute('data-cell');
+      show(c, k === 'count' || (k === 'typed' && how === 'typed') || (k === 'pipe' && how === 'pipe') ||
+        (k === 'a' && A_SHAPES.indexOf(how) >= 0) || (k === 'b' && B_SHAPES.indexOf(how) >= 0) || (k === 'part' && !!C.PARTS[how]));
+      var label = c.querySelector('label');
+      if (k === 'a') { label.textContent = h[1] || 'Size, in'; $('w_a_' + i).placeholder = h[3] || ''; }
+      if (k === 'b') { label.textContent = h[2] || 'Other size, in'; $('w_b_' + i).placeholder = h[4] || ''; }
+      if (k === 'count') label.textContent = C.COUNT_LABEL[how] || 'How many';
+    });
+    var part = $('w_part_' + i);
+    if (rebuild && C.PARTS[how]) {
+      var keep = part.value; part.textContent = '';
+      C.PARTS[how].forEach(function (p) { option(part, p[0], p[1]); });
+      if (C.PARTS[how].some(function (p) { return p[0] === keep; })) part.value = keep;
+    }
+    worked(row, '');
+  }
+  function worked(row, text) { var w = row.querySelector('.worked'); w.textContent = text; w.hidden = !text; }
+  // what is wrong with a row that was started but not finished: said ON the row, and the row is outlined
+  function rowErr() { var e = el('p', 'rowerr'); e.setAttribute('role', 'alert'); e.hidden = true; return e; }
+  function rowBad(row, text) { var w = row.querySelector('.rowerr'); w.textContent = text; w.hidden = !text; if (text) row.classList.add('bad'); else row.classList.remove('bad'); }
+
+  // ------------------------------------------------------------ paint rows
+  function paintRow(i) {
+    var row = el('div', 'row'); row.id = 'p_row_' + i;
+    var size = textBox('p_size_' + i, 'text'); size.setAttribute('autocomplete', 'off');
+    add(row,
+      cell('wide', 'What', selectBox('p_shape_' + i, C.SHAPE_ORDER.map(function (k) { return [k, C.SHAPES[k][0]]; }), 'pipe')),
+      cell('wide', 'Pipe size (nominal)', selectBox('p_nps_' + i, PIPES, ''), 'pipe'),
+      cell('', 'Schedule', selectBox('p_sch_' + i, SCHEDULES, '40'), 'pipe'),
+      cell('wide', 'Size', size, 'size'),
+      cell('', 'Length, ft', textBox('p_len_' + i), 'len'),
+      cell('', 'How many', textBox('p_count_' + i, 'numeric', '1'), 'count'),
+      el('p', 'worked'), rowErr());
+    $('p_rows').appendChild(row);
+    $('p_shape_' + i).addEventListener('change', function () { syncPaintRow(i); });
+    syncPaintRow(i);
+  }
+  function syncPaintRow(i) {
+    var row = $('p_row_' + i), shape = $('p_shape_' + i).value, s = C.SHAPES[shape], size = $('p_size_' + i);
+    Array.prototype.forEach.call(row.querySelectorAll('[data-cell]'), function (c) {
+      var k = c.getAttribute('data-cell');
+      show(c, k === 'count' || (k === 'pipe' && shape === 'pipe') || (k === 'size' && shape !== 'pipe') || (k === 'len' && shape !== 'area'));
+      if (k === 'size') c.querySelector('label').textContent = shape === 'round' ? 'OUTSIDE diameter (OD), in' : (shape === 'area' ? 'Square feet a piece' : 'Size: ' + s[1]);
+    });
+    size.placeholder = s[2];
+    if (shape === 'beam') size.setAttribute('list', 'beams'); else size.removeAttribute('list');
+    worked(row, '');
+  }
+  function rows(kind, n) {
+    n = Math.max(1, Math.min(C.MAX_ROWS, n));
+    for (var i = 1; i <= n; i++) if (!$(kind + '_row_' + i)) (kind === 'w' ? weldRow : paintRow)(i);
+    for (i = 1; i <= C.MAX_ROWS; i++) { var r = $(kind + '_row_' + i); if (r) show(r, i <= n); }
+    for (i = 1; i <= n; i++) (kind === 'w' ? syncWeldRow : syncPaintRow)(i);
+    shown[kind] = n;
+    $(kind + '_add').hidden = n >= C.MAX_ROWS;
+  }
+
+  // ------------------------------------------------------------ typical values: prefilled, labelled until changed
+  function gasNow() { return val('w_gas') || D['calc_weld_gas_' + val('w_material')]; }
+  function primerNow() { return val('p_paint') === 'primer'; }
+  var TYP = {
+    wire: function () { return D['calc_weld_wire_' + val('w_material')]; },
+    kwh: function () { return D.calc_weld_kwh; },
+    cyl: function () { return D['calc_weld_gas_' + gasNow() + '_cyl']; },
+    cuft: function () { return D['calc_weld_gas_' + gasNow() + '_cuft']; },
+    other: function () { return D.calc_weld_other_hour; },
+    flow: function () { return D['calc_weld_flow_' + val('w_material')]; },
+    meff: function () { return D.calc_weld_machine_eff_pct; },
+    pass_min: function () { return D.calc_weld_pass_min; },
+    volts: function () { return D.calc_weld_volts; },
+    operator: function () { return D.calc_weld_operator_pct; },
+    eff: function () { return D['calc_weld_eff_' + val('w_material')]; },
+    reinf: function () { return D.calc_weld_reinf_pct; },
+    wire_waste: function () { return D.calc_weld_wire_waste_pct; },
+    gas_waste: function () { return D.calc_weld_gas_waste_pct; },
+    w_setup: function () { return D.calc_weld_setup_min; },
+    gal: function () { return primerNow() ? D.calc_paint_primer_gal : D.calc_paint_gal; },
+    coverage: function () { return primerNow() ? Math.round(C.coverageFromSolids(D.calc_paint_primer_solids, D.calc_paint_primer_mils) * 10) / 10 : D.calc_paint_coverage; },
+    supplies_pct: function () { return primerNow() ? D.calc_paint_primer_supplies_pct : D.calc_paint_supplies_pct; },
+    cleanup: function () { return D['calc_paint_' + val('p_method') + '_cleanup_min']; },
+    solvent: function () { return D.calc_paint_solvent_job; },
+    per100: function () { return D['calc_paint_' + val('p_method') + '_min']; },
+    transfer: function () { return D['calc_paint_' + val('p_method') + '_pct']; },
+    setup: function () { return D.calc_paint_setup_min; },
+    r_cost: function () { return R.cost_rate; },
+    r_sell: function () { return R.sell_rate; },
+    r_markup: function () { return 1.6; }
+  };
+  var MONEY_TYP = { wire: 1, cyl: 1, other: 1, gal: 1, solvent: 1, r_cost: 1, r_sell: 1, kwh: 1 };
+  // the unit each of these boxes holds: the only unit mark it takes (JSPCalc.num)
+  var TYP_UNIT = { wire: '$', kwh: '$', cyl: '$', other: '$', gal: '$', solvent: '$', r_cost: '$', r_sell: '$', r_markup: 'x', meff: '%', operator: '%',
+    eff: '%', reinf: '%', wire_waste: '%', gas_waste: '%', supplies_pct: '%', transfer: '%', pass_min: 'min', w_setup: 'min', cleanup: 'min',
+    per100: 'min', setup: 'min' };
+  function unitOf(id) { var u = TYP_UNIT[$(id).getAttribute('data-typ')]; return u === undefined ? undefined : u; }
+  var typFields = Array.prototype.slice.call(document.querySelectorAll('[data-typ]'));
+  typFields.forEach(function (f) { var t = el('p', 'typ', TYPICAL); t.id = f.id + '_typ'; f.parentNode.appendChild(t); });
+  function typText(key) { var v = TYP[key](); return MONEY_TYP[key] && key !== 'kwh' ? C.fixed(v, 2) : C.fmt(v, 4); }
+  // typed for this run = something IS in the box and it is not the typical value. A cleared box is not typed: the
+  // typical value is used for it, and the result says typical (Dex #959).
+  function isTyped(id) { return String($(id).value).trim() !== '' && !isTypical(id); }
+  function isTypical(id) { var f = $(id), v = C.num(f.value, 'v', null, undefined, undefined, unitOf(id)); return v !== null && !isNaN(v) && v === TYP[f.getAttribute('data-typ')](); }
+  // the source said under every prefilled box, always: "typical" until the visitor types their own, then "typed for this run"
+  function tagSource(f) { var t = $(f.id + '_typ'), typical = isTypical(f.id); t.textContent = typical ? TYPICAL : TYPED; t.className = typical ? 'typ' : 'typ own'; t.hidden = !String(f.value).trim(); }
+  // Fill an untouched box with the typical value for what is picked now (material, gas, wire, method), and mark it.
+  function typicals(force) {
+    $('w_chart_source').textContent = 'Settings chart for ' + C.MATERIALS[val('w_material')][0].toLowerCase() + ': ' + C.CHART_SOURCES[val('w_material')] +
+      '. A starting point: your machine and your welder know better.';
+    $('p_gal_label').textContent = primerNow() ? 'Primer, $ per gallon' : 'Paint, $ per gallon';
+    $('p_supplies_label').textContent = primerNow() ? 'Supplies, % of the primer (no thinner)' : 'Thinner and supplies, % of the paint';
+    typFields.forEach(function (f) {
+      var now = typText(f.getAttribute('data-typ')), before = f.getAttribute('data-was');
+      if (force || before === null || f.value === before) f.value = now;
+      f.setAttribute('data-was', now);
+      tagSource(f);
+    });
+  }
+
+  // ------------------------------------------------------------ what was typed -> the estimate
+  var exactOf = {};                                   // {setting key: exact fraction}, refilled by every gather()
+  function typed(id, label, unit) {
+    var text = val(id), v;
+    if (!text) return null;                             // blank = the typical value
+    v = C.read(text, label, null, undefined, unit);
+    if (v !== null && v.bad !== undefined) throw { page: v.bad };
+    return v;
+  }
+  function setting(out, key, id, label, lo, hi, unit) {
+    var v = typed(id, label, unit);
+    if (v === null) return;
+    if (v < lo || v > hi) throw { page: label + ' must be between ' + C.fmt(lo) + ' and ' + C.fmt(hi) + '.' };
+    out[key] = v;
+    exactOf[key] = C.exact(val(id), unit);          // the same box as the exact fraction that was typed
+  }
+  function rate(id, label) {
+    var v = typed(id, label, '$');
+    if (v === null) return null;
+    if (v < 0 || v > 10000) throw { page: label + ' must be between 0 and 10,000.' };
+    return v;
+  }
+  function gather() {
+    var form = {}, s = {}, own = [], i;
+    exactOf = {};
+    var rates = { cost_rate: rate('r_cost', 'Labor cost per hour'), sell_rate: rate('r_sell', 'Shop rate per hour'), markup: null,
+      exact: { cost_rate: C.exact(val('r_cost'), '$'), sell_rate: C.exact(val('r_sell'), '$') } };
+    function take(list) { list.forEach(function (id) { form[id] = val(id); }); }
+    if (tab === 'welding') {
+      var m = val('w_material'), g = gasNow();
+      take(['w_material', 'w_wire', 'w_gas', 'w_pieces', 'w_fit_min', 'w_setup_min', 'w_extra_lb', 'w_wire_price', 'w_kwh', 'w_wfs', 'w_flow', 'w_arc_volts', 'w_arc_amps', 'w_operator']);
+      form.w_markup = val('r_markup'); form.w_min_charge = val('r_min');
+      ['w_wire_price', 'w_kwh'].forEach(function (id) { if (isTypical(id)) form[id] = ''; });        // untouched = the typical price, and said so
+      if (isTyped('w_cyl')) own.push('calc_weld_gas_' + g + '_cyl');           // the fill and the cubic feet are two sources
+      if (isTyped('w_cuft')) own.push('calc_weld_gas_' + g + '_cuft');
+      if (isTyped('w_other')) own.push('calc_weld_other_hour');
+      for (i = 1; i <= shown.w; i++) take(['joint', 'size', 'thk', 'how', 'len', 'nps', 'sch', 'a', 'b', 'part', 'count'].map(function (k) { return 'w_' + k + '_' + i; }));
+      setting(s, 'calc_weld_gas_' + g + '_cyl', 'w_cyl', 'Gas cylinder fill', 0, 5000, '$');
+      setting(s, 'calc_weld_gas_' + g + '_cuft', 'w_cuft', 'Cubic feet in the cylinder', 1, 100000);
+      setting(s, 'calc_weld_other_hour', 'w_other', 'Tips, nozzles, discs per arc hour', 0, 1000, '$');
+      setting(s, 'calc_weld_volts', 'w_volts', 'Supply voltage', 100, 600);
+      setting(s, 'calc_weld_machine_eff_pct', 'w_meff', 'Welder efficiency', 30, 100, '%');
+      setting(s, 'calc_weld_pass_min', 'w_pass_min', 'Clean-up between passes', 0, 60, 'min');
+      setting(s, 'calc_weld_eff_' + m, 'w_eff', 'Wire that becomes weld', 30, 100, '%');
+      setting(s, 'calc_weld_reinf_pct', 'w_reinf', 'Weld reinforcement', 0, 100, '%');
+      setting(s, 'calc_weld_wire_waste_pct', 'w_wire_waste', 'Wire waste', 0, 100, '%');
+      setting(s, 'calc_weld_gas_waste_pct', 'w_gas_waste', 'Gas waste', 0, 500, '%');
+    } else {
+      var method = val('p_method');
+      take(['p_method', 'p_paint', 'p_coats', 'p_gal', 'p_coverage', 'p_solids', 'p_mils', 'p_min_piece', 'p_setup_min', 'p_cleanup_min']);
+      if (form.p_solids || form.p_mils) form.p_coverage = '';          // the data sheet was typed: use it, not the can
+      else if (primerNow() && isTypical('p_coverage')) form.p_coverage = '';     // untouched: the primer's data sheet figures it
+      form.p_markup = val('r_markup'); form.p_min_charge = val('r_min');
+      if (isTypical('p_gal')) form.p_gal = '';
+      for (i = 1; i <= shown.p; i++) take(['shape', 'nps', 'sch', 'size', 'len', 'count'].map(function (k) { return 'p_' + k + '_' + i; }));
+      setting(s, primerNow() ? 'calc_paint_primer_supplies_pct' : 'calc_paint_supplies_pct', 'p_supplies_pct', 'Supplies', 0, 500, '%');
+      setting(s, 'calc_paint_solvent_job', 'p_solvent', 'Gun-cleaning solvent', 0, 1000, '$');
+      setting(s, 'calc_paint_supplies_job', 'p_supplies_job', 'Supplies added to every job', 0, 10000, '$');
+      setting(s, 'calc_paint_' + method + '_min', 'p_per100', 'Minutes to paint 100 sq ft', 0, 1000, 'min');
+      setting(s, 'calc_paint_' + method + '_pct', 'p_transfer', 'Paint that lands on the steel', 10, 100, '%');
+    }
+    return { form: form, settings: C.settingsWith(s, exactOf), rates: rates, own: own };
+  }
+
+  // ------------------------------------------------------------ showing the answer
+  function tile(label, big, small) { return add(el('div', 'tile'), el('span', '', label), el('b', '', big), el('small', '', small)); }
+  function tr(table, name, small, amount, cls) {
+    var r = el('tr', cls || ''), td = el('td', '', name);
+    if (small) td.appendChild(el('small', '', small));
+    add(table, add(r, td, el('td', 'n', amount)));
+  }
+  function costBar(b, detail, typical) {
+    var wrap = el('div'), strip = el('div', 'bar'), list = el('ul', 'legend');
+    strip.setAttribute('role', 'img'); strip.setAttribute('aria-label', b.aria);
+    b.segs.forEach(function (s) { var seg = el('div', 'seg ' + s.css); seg.style.flexGrow = String(s.grow); seg.title = s.name + ': ' + C.usd(s.amount); strip.appendChild(seg); });
+    b.legend.forEach(function (s) {
+      var name = el('span', 'name', s.name);
+      if (detail[s.key]) name.appendChild(el('small', '', detail[s.key]));
+      if (typical[s.key]) name.appendChild(el('small', typical[s.key] === TYPICAL ? 'typ' : 'typ own', typical[s.key]));
+      add(list, add(el('li'), el('i', 'sw ' + s.css), name, el('span', 'amt', C.usd(s.amount)), el('span', 'pct', C.fmt(s.pct, 1) + '%')));
+    });
+    return add(wrap, strip, list);
+  }
+  function moneyTables(card, r, supplies) {
+    var t = r.totals, cost = el('table'), h = C.fmt(r.labor_minutes, 1) + ' min (' + C.fixed(r.labor_hours, 2) + ' h)';
+    tr(cost, supplies, '', C.usd(t.consumables));
+    if (t.labor_known) {
+      tr(cost, 'Labor at cost', h + ' × ' + money(t.labor.cost_rate) + ' an hour', C.usd(t.labor.cost));
+      tr(cost, 'Estimated cost', '', C.usd(t.total), 'sum');
+    } else {
+      tr(cost, 'Labor', h + '. Type your labor cost per hour to put it in the cost.', 'not known');
+      tr(cost, 'Estimated cost, supplies only', '', C.usd(t.total), 'sum');
+    }
+    card.appendChild(cost);
+    if (t.price !== null) {
+      var price = el('table');
+      add(card, el('h3', '', 'Suggested price'));
+      tr(price, supplies + ' × ' + C.fmt(t.markup, 4), 'your markup on supplies', C.usd(C.money(t.consumables / 100 * t.markup)));
+      tr(price, 'Labor at your shop rate', h + ' × ' + money(t.labor.sell_rate) + ' an hour', C.usd(t.labor.sell));
+      if (t.min_applied) tr(price, 'Worked-out price', 'under your minimum charge for a job', C.usd(t.price_worked));
+      tr(price, t.min_applied ? 'Suggested price: your minimum charge' : 'Suggested price', t.pieces > 1 ? C.usd(t.price_per_piece) + ' a piece' : '', C.usd(t.price), 'sum');
+      if (t.profit !== null) tr(price, 'Left over the estimated cost', C.fmt(t.margin_pct, 1) + '% of the price', C.usd(t.profit));
+      card.appendChild(price);
+      if (t.min_note) { var mn = el('div', 'warn', t.min_note); mn.id = 'min-note'; card.appendChild(mn); }
+    }
+  }
+  // one piece or fifty: the same work at other quantities, so set-up and clean-up show for what they are
+  function scaleTable(card, scale, fixedText) {
+    if (!scale || !scale.length) return;
+    var table = el('table', 'scale'), head = el('tr');
+    table.id = 'scale';
+    ['Pieces', 'Cost a piece', 'Price a piece', 'Price for the job'].forEach(function (h) { var th = el('th', '', h); th.setAttribute('scope', 'col'); head.appendChild(th); });
+    table.appendChild(head);
+    scale.forEach(function (s) {
+      var row = el('tr', s.yours ? 'yours' : ''), q = el('td', '', String(s.qty)), job = el('td', '', s.price !== null ? C.usd(s.price) : '–');
+      if (s.yours) q.appendChild(el('small', '', 'this estimate'));
+      if (s.min_applied) job.appendChild(el('small', '', 'minimum charge (worked out: ' + C.usd(s.price_worked) + ')'));
+      add(table, add(row, q, el('td', '', C.usd(s.per_piece)), el('td', '', s.price_per_piece !== null ? C.usd(s.price_per_piece) : '–'), job));
+    });
+    add(card, el('h3', '', 'One piece or fifty'),
+      el('p', 'hint', 'The same work at other quantities. ' + fixedText + ' is spent once a job, so it lands on one piece or is shared by fifty.'), table);
+  }
+  function estimateText(r, plainSummary, supplies, scale, sources, typicalNames) {
+    var t = r.totals, lines = [], h = C.fmt(r.labor_minutes, 1) + ' min (' + C.fixed(r.labor_hours, 2) + ' h)';
+    lines.push(plainSummary);
+    (r.notes || []).forEach(function (n) { lines.push(n); });
+    lines.push(supplies + ' ' + C.usd(t.consumables) + ': ' + t.rows.map(function (x) { return x.name.toLowerCase() + ' ' + C.usd(x.amount) + (sources[x.key] ? ' (' + sources[x.key] + ')' : ''); }).join(', '));
+    if (t.labor_known) {
+      lines.push('Labor ' + h + ' at ' + money(t.labor.cost_rate) + ' an hour: ' + C.usd(t.labor.cost));
+      lines.push('Estimated cost ' + C.usd(t.total) + (t.pieces > 1 ? ' (' + C.usd(t.per_piece) + ' a piece)' : '') +
+        (t.per_unit_name === 'sq ft' && t.per_unit !== null ? ', $' + C.fixed(t.per_unit, 2) + ' a square foot' : ''));
+    } else lines.push('Labor ' + h + ' (no labor cost typed). ' + supplies + ' only: ' + C.usd(t.total));
+    if (t.price !== null) {
+      lines.push('Suggested price ' + C.usd(t.price) + (t.pieces > 1 ? ' (' + C.usd(t.price_per_piece) + ' a piece)' : '') +
+        ': supplies × ' + C.fmt(t.markup, 4) + ' + ' + h + ' at ' + money(t.labor.sell_rate) + ' an hour');
+      if (t.min_note) lines.push(t.min_note);
+    }
+    var fixed = r.setup_min + (r.cleanup_min || 0);
+    if (fixed) lines.push('Includes ' + C.fmt(fixed) + ' min of ' + (r.cleanup_min !== undefined ? 'set-up and clean-up' : 'set-up') + ' for the job, once however many pieces');
+    if (scale && scale.length) {
+      lines.push('A piece at other quantities: ' + scale.map(function (x) {
+        return x.qty + ' pc ' + (x.price_per_piece !== null ? C.usd(x.price_per_piece) : C.usd(x.per_piece) + ' cost') + (x.min_applied ? ' (minimum)' : '');
+      }).join(', '));
+    }
+    if (typicalNames.length) lines.push('Priced with typical values, not the shop\'s own: ' + typicalNames.join(', '));
+    lines.push('From the JobShopPro shop calculators, ' + SITE);
+    return lines.join('\n');
+  }
+  function mailto(text) {
+    var body = 'What I think:\n\n\n' + (text ? '----\nThe estimate I ran:\n' + text + '\n' : '');
+    return 'mailto:support@jobshoppro.com?subject=' + encodeURIComponent('Calculator feedback') + '&body=' + encodeURIComponent(body);
+  }
+  function clearWorked() { Array.prototype.forEach.call(document.querySelectorAll('.row'), function (row) { worked(row, ''); rowBad(row, ''); }); }
+  function typicalNote(names) {
+    if (!names.length) return null;
+    var n = el('div', 'warn', 'Priced with typical values, not your shop\'s own: ' + names.join(', ') + '. Change them above and the estimate follows.');
+    n.id = 'typical-note';
+    return n;
+  }
+  // on this page there are no saved shop settings: a price is the typical one or the one typed for this run
+  function sourceText(src) {
+    if (src.kind === 'mixed') return src.text.split(C.SOURCE_TEXT.setting).join(TYPED);      // "typed for this run (cylinder fill) + typical (125 cu ft cylinder)"
+    return src.kind === 'typical' ? TYPICAL : TYPED;
+  }
+  function sourceList(sources, laborTypical, laborKnown) {
+    var out = {}, k;
+    for (k in sources) if (Object.prototype.hasOwnProperty.call(sources, k)) out[k] = sourceText(sources[k]);
+    if (laborKnown) out.labor = laborTypical ? TYPICAL : TYPED;
+    return out;
+  }
+  function render(e) {
+    var box = $('result'), err = $('error');
+    box.textContent = ''; err.hidden = true; clearWorked(); lastText = '';
+    $('feedback').href = mailto('');
+    if (e.error !== undefined) {              // refused, or a started row is not finished: no total, no price, nothing to copy
+      err.textContent = e.error; err.hidden = false;
+      if (e.rows) Object.keys(e.rows).forEach(function (i) { var row = $((tab === 'welding' ? 'w' : 'p') + '_row_' + i); if (row) rowBad(row, e.rows[i]); });
+      return;
+    }
+    if (!e.has_work) return;
+    var r = e.result, t = r.totals, card = el('div', 'card'), how = el('table'), tiles = el('div', 'tiles'), welding = tab === 'welding';
+    var supplies = welding ? 'Consumables' : 'Paint and supplies', typical, names = [], detail;
+    card.id = 'answer';
+    add(card, el('h2', '', 'What it costs'));
+    if (welding) {
+      add(tiles, tile(t.labor_known ? 'Estimated cost' : 'Consumables only', C.usd(t.total), C.fmt(r.total_inches, 2) + ' in of weld'),
+        tile('A piece', C.usd(t.per_piece), t.pieces + (t.pieces === 1 ? ' piece' : ' pieces')),
+        tile('An inch of weld', t.per_unit !== null ? '$' + C.fixed(t.per_unit, 3) : '–', '$' + C.fixed((t.per_unit || 0) * 12, 2) + ' a foot'),
+        tile('Suggested price', t.price !== null ? C.usd(t.price) : '–', (t.price !== null && t.pieces > 1) ? C.usd(t.price_per_piece) + ' a piece' : 'before tax'));
+      detail = {
+        wire: C.fmt(r.wire_lb, 2) + ' lb bought × $' + C.fixed(r.used.wire_price, 2) + ' a lb',
+        gas: C.fmt(r.gas_cuft, 1) + ' cu ft of ' + r.gas_name + ' × $' + C.fixed(r.used.gas_price, 3) + ' a cu ft',
+        power: C.fmt(r.kwh, 2) + ' kWh (' + C.fmt(r.used.volts, 0) + ' V × ' + C.fmt(r.used.amps, 0) + ' A input) × $' + C.fixed(r.used.kwh_price, 4),
+        other: C.fmt(r.arc_minutes, 1) + ' arc minutes × $' + C.fixed(Number(val('w_other') ? C.num(val('w_other'), 'v', null, undefined, undefined, '$') : D.calc_weld_other_hour), 2) + ' an arc hour',
+        labor: C.fmt(r.labor_minutes, 1) + ' min (' + C.fixed(r.labor_hours, 2) + ' h) × ' + (t.labor.cost_rate ? money(t.labor.cost_rate) : '') + ' an hour'
+      };
+      r.lines.forEach(function (ln) {
+        worked($('w_row_' + ln.row), (ln.how_text ? ln.how_text + (ln.count !== 1 ? ' × ' + C.fmt(ln.count) + ' = ' + C.fixed(ln.total_inches, 2) + ' in' : '') + '. ' : '') + ln.settings_text);
+        tr(how, C.fmt(ln.count * r.pieces) + ' × ' + C.fmt(ln.inches, 2) + ' in, ' + C.inches(ln.size) + '" ' + ln.joint_name.toLowerCase(),
+          (ln.how_text ? ln.how_text + '. ' : '') + ln.settings_text + '. ' + C.fixed(ln.lb_per_ft, 3) + ' lb of weld metal a foot (with ' +
+          C.fmt(r.used.reinf_pct, 0) + '% reinforcement); ' + C.fixed(ln.dep_rate, 2) + ' lb/h, ' + C.fmt(ln.arc_minutes, 1) + ' arc min' +
+          (ln.passes > 1 ? '; ' + ln.passes + ' passes (one pass of this wire lays up to ' + C.inches(r.used.one_pass) + '")' : ''),
+          C.fixed(ln.lb * r.pieces, 2) + ' lb');
+      });
+      if (r.extra_lb) tr(how, 'Extra weld metal', '', C.fixed(r.extra_lb * r.pieces, 2) + ' lb');
+      tr(how, 'Inches of weld', C.fmt(r.total_inches / r.pieces, 2) + ' in a piece × ' + r.pieces + (r.pieces === 1 ? ' piece' : ' pieces'), C.fixed(r.total_inches, 2) + ' in');
+      tr(how, 'Weld metal put down', '', C.fixed(r.deposited_lb, 2) + ' lb');
+      tr(how, 'Wire bought', C.fmt(r.used.eff_pct, 0) + '% of the wire becomes weld, plus waste', C.fixed(r.wire_lb, 2) + ' lb');
+      tr(how, 'Deposition rate', C.fixed(r.wire, 3).slice(1) + ' ' + r.filler + (r.used.wfs !== null ? ' at ' + C.fmt(r.used.wfs, 0) + ' in/min' : ', the average over these welds'), C.fixed(r.dep_rate, 2) + ' lb/h');
+      tr(how, 'Arc time', r.travel_ipm ? 'about ' + C.fmt(r.travel_ipm, 1) + ' in/min of travel' : '', C.fmt(r.arc_minutes, 1) + ' min');
+      tr(how, 'Power from the wall', 'arc volts × welding amps ÷ ' + C.fmt(r.used.machine_eff_pct, 0) + '% welder efficiency = ' + C.fixed(r.used.kw, 1) +
+        ' kW, which is ' + C.fmt(r.used.volts, 0) + ' V × ' + C.fmt(r.used.amps, 0) + ' A input', C.fmt(r.kwh, 2) + ' kWh');
+      tr(how, 'Welding time', 'arc time ÷ ' + C.fmt(r.used.operator_pct, 0) + '% arc-on', C.fmt(r.weld_hours * 60, 1) + ' min');
+      if (r.fit_min) tr(how, 'Fit-up and clean-up', C.fmt(r.fit_min_piece) + ' min a piece × ' + r.pieces + (r.pieces === 1 ? ' piece' : ' pieces'), C.fmt(r.fit_min, 1) + ' min');
+      if (r.pass_minutes) tr(how, 'Clean-up between passes', C.fmt(r.used.pass_min) + ' min for each extra pass', C.fmt(r.pass_minutes, 1) + ' min');
+      tr(how, 'Set-up for the job', 'machine settings and fixtures: once, however many pieces', C.fmt(r.setup_min, 1) + ' min');
+      tr(how, 'Welder\'s time', 'about ' + C.fixed(r.labor_hours, 2) + ' h; priced from the exact minutes', C.fmt(r.labor_minutes, 0) + ' min', 'sum');
+    } else {
+      var sqTile = tile('A square foot', t.per_unit !== null ? '$' + C.fixed(t.per_unit, 2) : '–', (t.labor_known ? 'cost' : 'paint and supplies') + ' ÷ ' + C.fmt(r.sqft, 1) + ' sq ft');
+      sqTile.id = 'per-sqft';
+      add(tiles, tile(t.labor_known ? 'Estimated cost' : 'Paint and supplies only', C.usd(t.total), C.fmt(r.sqft, 1) + ' sq ft, ' + r.coats + (r.coats === 1 ? ' coat' : ' coats')),
+        tile('A piece', C.usd(t.per_piece), C.fmt(r.pieces) + (r.pieces === 1 ? ' piece' : ' pieces')),
+        sqTile,
+        tile('Paint to pull', C.fmt(r.gallons, 2) + ' gal', r.gallons < 1 ? r.quarts + (r.quarts === 1 ? ' quart' : ' quarts') : C.fmt(r.practical, 0) + ' sq ft a gallon'),
+        tile('Suggested price', t.price !== null ? C.usd(t.price) : '–', (t.price !== null && t.pieces > 1) ? C.usd(t.price_per_piece) + ' a piece' : 'before tax'));
+      tiles.className = 'tiles t5';
+      detail = { paint: C.fmt(r.gallons, 2) + ' gal × $' + C.fixed(r.price_gal, 2) + ' a gallon', supplies: (r.paint === 'primer' ? 'strainers, rags, tape (no thinner in this primer)' : (r.method === 'brush' ? 'thinner, roller covers, brushes, rags' : 'thinner, strainers, rags, tape')) +
+          (r.solvent ? ', plus ' + money(r.solvent) + ' of gun-cleaning solvent' : ''),
+        labor: C.fmt(r.labor_minutes, 1) + ' min (' + C.fixed(r.labor_hours, 2) + ' h) × ' + (t.labor.cost_rate ? money(t.labor.cost_rate) : '') + ' an hour' };
+      r.rows.forEach(function (row) {
+        if (row.shape === 'pipe') worked($('p_row_' + row.row), row.label + ': π × ' + C.fixed(row.od, 3) + ' ÷ 12 = ' + C.fixed(row.sqft_per_ft, 3) + ' sq ft a foot');
+        tr(how, C.fmt(row.count) + ' × ' + row.label + (row.length_ft !== null ? ', ' + C.fmt(row.length_ft) + ' ft' : ''),
+          row.length_ft !== null ? C.fixed(row.sqft_per_ft, 3) + ' sq ft a foot, ' + C.fmt(row.sqft_each, 1) + ' sq ft each' : '', C.fmt(row.sqft, 1) + ' sq ft');
+      });
+      tr(how, 'Surface to paint', 'ends and cap plates are not counted', C.fmt(r.sqft, 1) + ' sq ft');
+      tr(how, 'Coverage', C.fmt(r.coverage, 0) + ' sq ft a gallon' + (r.coverage_from.indexOf('data sheet') >= 0 ? ' (' + r.coverage_from + ')' : '') + ' × ' + C.fmt(r.transfer_pct, 0) + '% that lands on the steel (' + r.method_name.toLowerCase() + ')', C.fmt(r.practical, 0) + ' sq ft/gal');
+      tr(how, r.paint === 'primer' ? 'Primer' : 'Paint', C.fmt(r.painted_sqft, 1) + ' sq ft of coating', C.fmt(r.gallons, 2) + ' gal');
+      tr(how, 'Painting time', r.labor_from, C.fmt(r.paint_min, 1) + ' min');
+      tr(how, 'Set-up for the job', 'mixing, masking, hanging: once, however many pieces', C.fmt(r.setup_min, 1) + ' min');
+      tr(how, 'Clean-up for the job', (r.method === 'brush' ? 'cleaning the roller and brushes' : 'cleaning the gun, cup and lines') + ': once, however many pieces', C.fmt(r.cleanup_min, 1) + ' min');
+      tr(how, 'Painter\'s time', 'about ' + C.fixed(r.labor_hours, 2) + ' h; priced from the exact minutes', C.fmt(r.labor_minutes, 0) + ' min', 'sum');
+    }
+    typical = sourceList(r.sources, isTypical('r_cost'), t.labor_known);
+    names = C.typicalNote(r.sources);
+    if (typical.labor === TYPICAL) names.push('typical $' + C.fmt(R.cost_rate) + ' an hour labor cost');
+    (r.notes || []).forEach(function (n) { var u = el('p', 'unit', n); u.setAttribute('data-unit-note', ''); card.appendChild(u); });
+    add(card, tiles, costBar(r.bar, detail, typical), typicalNote(names));
+    moneyTables(card, r, supplies);
+    (r.warnings || []).forEach(function (w) { card.appendChild(el('div', 'warn', w)); });
+    scaleTable(card, e.scale, welding ? 'Set-up (' + C.fmt(r.setup_min) + ' min)' : 'Set-up and clean-up (' + C.fmt(r.setup_min + r.cleanup_min) + ' min)');
+    add(card, el('h3', '', 'How it was figured'), how);
+    add(card, el('p', 'note', 'These are estimates. They are only as good as the prices and rates you enter. We start you with typical numbers; change them to match your shop.'));
+    lastText = estimateText(r, e.summary_plain, supplies, e.scale, typical, names);
+    var actions = el('div', 'actions'), copy = el('button', 'btn go', 'Copy my estimate'), said = el('span', 'copied'), tell = el('a', 'btn', 'Tell us what you think');
+    copy.type = 'button'; copy.id = 'copy'; said.id = 'copied'; said.setAttribute('role', 'status');
+    tell.id = 'tell'; tell.href = mailto(lastText);
+    copy.addEventListener('click', function () { copyText(lastText, said); });
+    add(card, add(actions, copy, tell, said));
+    $('feedback').href = mailto(lastText);
+    box.appendChild(card);
+  }
+  function copyText(text, said) {
+    function done(ok) { said.textContent = ok ? 'Copied. Paste it anywhere.' : 'Could not copy. Select the text and copy it.'; }
+    function fallback() {
+      var ta = el('textarea'); ta.value = text; ta.setAttribute('readonly', ''); document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (x) { ok = false; }
+      document.body.removeChild(ta); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    else fallback();
+  }
+  function calculate(scroll) {
+    var e;
+    try { var g = gather(); e = C.estimate(tab, g.form, g.settings, g.rates, g.own); }
+    catch (x) { if (x && x.page) e = { error: x.page }; else throw x; }
+    render(e);
+    if (scroll) { var target = e.error !== undefined ? $('error') : $('answer'); if (target && target.scrollIntoView) target.scrollIntoView({ block: 'start' }); }
+    return e;
+  }
+
+  // ------------------------------------------------------------ presets, tabs, events
+  function fill(values) { Object.keys(values).forEach(function (id) { setVal(id, values[id]); }); }
+  function resetRows(kind) {
+    for (var i = 1; i <= C.MAX_ROWS; i++) {
+      var row = $(kind + '_row_' + i);
+      if (row) Array.prototype.forEach.call(row.querySelectorAll('input'), function (f) { f.value = ''; });
+      if (kind === 'w' && row) fill({ ['w_joint_' + i]: 'fillet', ['w_size_' + i]: '', ['w_thk_' + i]: '', ['w_how_' + i]: 'typed', ['w_nps_' + i]: '', ['w_sch_' + i]: '40' });
+      if (kind === 'p' && row) fill({ ['p_shape_' + i]: 'pipe', ['p_nps_' + i]: '', ['p_sch_' + i]: '40' });
+    }
+  }
+  var PRESETS = {
+    'w-column': function () {
+      resetRows('w'); fill({ w_material: 'steel', w_wire: '0.035', w_gas: '', w_pieces: '4', w_fit_min: '10', w_extra_lb: '', w_wfs: '', w_arc_volts: '', w_arc_amps: '' }); rows('w', 2);
+      fill({ w_how_1: 'pipe' }); syncWeldRow(1, true); fill({ w_nps_1: '3', w_sch_1: '40', w_count_1: '2' });        // 0.216" wall on a 3/8" plate: the wall sets the fillet
+    },
+    'w-bracket': function () {
+      resetRows('w'); fill({ w_material: 'steel', w_wire: '0.035', w_gas: '', w_pieces: '10', w_fit_min: '3', w_extra_lb: '', w_wfs: '', w_arc_volts: '', w_arc_amps: '' }); rows('w', 2);
+      fill({ w_how_1: 'gusset' }); syncWeldRow(1, true); fill({ w_a_1: '3', w_b_1: '3', w_part_1: 'one', w_thk_1: '3/16', w_count_1: '2' });
+    },
+    'w-clear': function () { resetRows('w'); fill({ w_material: 'steel', w_wire: '0.035', w_gas: '', w_pieces: '', w_fit_min: '', w_extra_lb: '', w_wfs: '', w_arc_volts: '', w_arc_amps: '' }); rows('w', 2); },
+    'p-columns': function () {        // one coat of shop primer through a cup gun: how a small shop usually paints columns
+      resetRows('p'); fill({ p_method: 'air', p_paint: 'primer', p_coats: '' }); rows('p', 2);
+      fill({ p_shape_1: 'pipe' }); syncPaintRow(1); fill({ p_nps_1: '3', p_sch_1: '40', p_len_1: '7.25', p_count_1: '4' });
+    },
+    'p-beams': function () {
+      resetRows('p'); fill({ p_method: 'brush', p_paint: '', p_coats: '' }); rows('p', 2);
+      fill({ p_shape_1: 'beam' }); syncPaintRow(1); fill({ p_size_1: 'W8x18', p_len_1: '20', p_count_1: '2' });
+    },
+    'p-clear': function () { resetRows('p'); fill({ p_method: 'brush', p_paint: '', p_coats: '' }); rows('p', 2); }
+  };
+  function setTab(name, quiet) {
+    tab = name;
+    ['welding', 'painting'].forEach(function (t) {
+      $('tabbtn-' + t).setAttribute('aria-selected', t === name ? 'true' : 'false');
+      $('tab-' + t).hidden = t !== name;
+    });
+    if (!quiet) calculate(false);
+  }
+  rows('w', shown.w); rows('p', shown.p); typicals(true);
+  $('tabbtn-welding').addEventListener('click', function () { setTab('welding'); });
+  $('tabbtn-painting').addEventListener('click', function () { setTab('painting'); });
+  $('w_add').addEventListener('click', function () { rows('w', shown.w + 1); });
+  $('p_add').addEventListener('click', function () { rows('p', shown.p + 1); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function (b) {
+    b.addEventListener('click', function () { var name = b.getAttribute('data-preset'); PRESETS[name](); typicals(false); calculate(name.indexOf('clear') < 0); });
+  });
+  $('calc').addEventListener('submit', function (ev) { ev.preventDefault(); typicals(false); calculate(true); });
+  function live() { typicals(false); if (timer) clearTimeout(timer); timer = setTimeout(function () { calculate(false); }, 350); }
+  $('calc').addEventListener('input', live);
+  $('calc').addEventListener('change', live);
+  $('feedback').href = mailto('');
+  // for anyone testing the page from the console
+  window.JSPCalcPage = { calculate: calculate, preset: function (name) { PRESETS[name](); typicals(false); return calculate(false); }, tab: setTab, text: function () { return lastText; } };
+})();
+</script>
+</body>
+</html>
